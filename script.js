@@ -45,7 +45,7 @@ const PEOPLE = [
 
 const SVG_NS = "http://www.w3.org/2000/svg";
 // the map is the one colourful thing on the page: one ink per person
-const DOT_COLOURS = ["#ff5a1f", "#1f3ddb", "#ff4f8b", "#f2a900", "#11a07a"];
+const DOT_COLOURS = ["#ff6b3d", "#4fb3ff", "#ff5c93", "#ffc23d", "#3ddc97"];
 const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 const map = document.querySelector(".hero .map");
@@ -86,36 +86,72 @@ PEOPLE.forEach((p, i) => {
 
   const hit = document.createElementNS(SVG_NS, "circle");
   hit.setAttribute("class", "hit");
-  hit.setAttribute("cx", p.x); hit.setAttribute("cy", p.y); hit.setAttribute("r", 18);
+  hit.setAttribute("cx", p.x); hit.setAttribute("cy", p.y); hit.setAttribute("r", 26);
 
   const ring = document.createElementNS(SVG_NS, "circle");
   ring.setAttribute("class", "ring");
-  ring.setAttribute("cx", p.x); ring.setAttribute("cy", p.y); ring.setAttribute("r", 6);
+  ring.setAttribute("cx", p.x); ring.setAttribute("cy", p.y); ring.setAttribute("r", 8);
   ring.style.animationDelay = `${i * 0.45}s`;
 
   g.style.setProperty("--c", DOT_COLOURS[i % DOT_COLOURS.length]);
 
   const core = document.createElementNS(SVG_NS, "circle");
   core.setAttribute("class", "core");
-  core.setAttribute("cx", p.x); core.setAttribute("cy", p.y); core.setAttribute("r", 6);
+  core.setAttribute("cx", p.x); core.setAttribute("cy", p.y); core.setAttribute("r", 8);
 
+  // the city name sits in a white pill, so it reads as something to tap
+  const pill = document.createElementNS(SVG_NS, "g");
+  pill.setAttribute("class", "person-pill");
+  const pillBg = document.createElementNS(SVG_NS, "rect");
   const label = document.createElementNS(SVG_NS, "text");
   label.setAttribute("class", "person-label");
-  const city = p.place.split(",")[0];
-  label.textContent = city;
+  label.textContent = p.place.split(",")[0];
   // keep the two Australian labels from overlapping
   const left = p.x > 860 ? false : p.x > 820;
-  label.setAttribute("x", left ? p.x - 14 : p.x + 14);
-  label.setAttribute("y", p.y + 4);
-  label.setAttribute("text-anchor", left ? "end" : "start");
+  pill.dataset.side = left ? "left" : "right";
+  pill.append(pillBg, label);
 
-  g.append(hit, ring, core, label);
+  g.append(hit, ring, core, pill);
   g.addEventListener("click", () => open(i, g));
   g.addEventListener("keydown", (e) => {
     if (e.key === "Enter" || e.key === " ") { e.preventDefault(); open(i, g); }
   });
   peopleLayer.appendChild(g);
 });
+
+/* --- size each pill to its text (again after fonts load and when the screen changes) --- */
+function layoutPills() {
+  peopleLayer.querySelectorAll(".person").forEach((g) => {
+    const p = PEOPLE[g.dataset.index];
+    const pill = g.querySelector(".person-pill"), text = pill.querySelector("text"), bg = pill.querySelector("rect");
+    const fs = parseFloat(getComputedStyle(text).fontSize) || 13;
+    const padX = fs * 0.7, h = fs * 1.9, gap = fs * 0.9;
+    text.setAttribute("x", 0); text.setAttribute("y", 0);
+    const w = text.getComputedTextLength() + padX * 2;
+    const left = pill.dataset.side === "left";
+    const x = left ? p.x - gap - w : p.x + gap;
+    bg.setAttribute("x", x); bg.setAttribute("y", p.y - h / 2);
+    bg.setAttribute("width", w); bg.setAttribute("height", h); bg.setAttribute("rx", h / 2);
+    text.setAttribute("x", x + padX); text.setAttribute("y", p.y + fs * 0.36);
+  });
+}
+
+/* on phones, zoom the map to the part of the world where the people are */
+function fitMap() {
+  const small = window.innerWidth <= 760;
+  if (small && PEOPLE.length) {
+    const xs = PEOPLE.map((p) => p.x), ys = PEOPLE.map((p) => p.y);
+    const x0 = Math.min(...xs) - 50, x1 = Math.max(...xs) + 140;
+    const y0 = Math.min(...ys) - 50, y1 = Math.max(...ys) + 45;
+    map.setAttribute("viewBox", `${x0} ${y0} ${x1 - x0} ${y1 - y0}`);
+  } else {
+    map.setAttribute("viewBox", "0 0 1000 500");
+  }
+  layoutPills();
+}
+fitMap();
+window.addEventListener("resize", fitMap);
+document.fonts && document.fonts.ready.then(layoutPills);
 
 /* --- the one orchestrated moment: draw the journey, then the dots start breathing --- */
 function startMap() {
@@ -131,25 +167,62 @@ function startMap() {
   routeMask.style.strokeDashoffset = "0";
   setTimeout(() => map.classList.add("is-live"), 1900);
 }
-/* --- intro: the book opens, then the map appears --- */
+/* --- intro: the book opens, three pages turn, a pen writes, then the map --- */
 const intro = document.getElementById("intro");
+const leaves = [...intro.querySelectorAll(".leaf")]
+  .sort((x, y) => x.style.getPropertyValue("--i") - y.style.getPropertyValue("--i"));
 let introDone = false;
 const timers = [];
+const at = (ms, fn) => timers.push(setTimeout(fn, ms));
+
+function turn(leaf) {
+  leaf.classList.add("is-turning", "is-flipped");
+  setTimeout(() => leaf.classList.remove("is-turning"), 1050);
+}
+
+/* the pen writes each line on the last page; returns how long that takes */
+function writeLastPage() {
+  const page = intro.querySelector(".page-base");
+  const pen = intro.querySelector(".pen");
+  const pageBox = page.getBoundingClientRect();
+  const penBox = pen.getBoundingClientRect();
+  let delay = 0;
+  intro.querySelectorAll(".ink").forEach((ink) => {
+    const box = ink.getBoundingClientRect();
+    const x0 = box.left - pageBox.left, x1 = box.right - pageBox.left;
+    const y = box.bottom - pageBox.top - box.height * 0.25;
+    const duration = 1150;
+    ink.animate([{ clipPath: "inset(0 100% 0 0)" }, { clipPath: "inset(0 0% 0 0)" }],
+      { duration, delay, fill: "forwards", easing: "linear" });
+    const steps = 10, frames = [];
+    for (let i = 0; i <= steps; i++) {
+      const x = x0 + ((x1 - x0) * i) / steps - penBox.width / 2;
+      const wobble = i % 2 ? -3 : 2;
+      frames.push({ opacity: 1, transform: `translate(${x}px, ${y - penBox.height + wobble}px) rotate(22deg)` });
+    }
+    pen.animate(frames, { duration, delay, fill: "forwards", easing: "linear" });
+    delay += duration + 280;
+  });
+  pen.animate([{ opacity: 1 }, { opacity: 0, transform: getComputedStyle(pen).transform + " translateY(-30px)" }],
+    { duration: 350, delay: delay - 200, fill: "forwards" });
+  return delay;
+}
 
 function finishIntro() {
   if (introDone) return;
   introDone = true;
   timers.forEach(clearTimeout);
-  intro.classList.add("is-open", "is-zoom");
+  intro.classList.add("is-in", "is-open", "is-zoom");
   document.body.classList.remove("intro-on");
   try { sessionStorage.setItem("ww-intro-seen", "1"); } catch (e) {}
-  setTimeout(() => { intro.hidden = true; }, 1100);
-  setTimeout(startMap, 500);
+  setTimeout(() => { intro.hidden = true; }, 1200);
+  setTimeout(startMap, 600);
 }
 
 function playIntro() {
   let seen = false;
   try { seen = sessionStorage.getItem("ww-intro-seen") === "1"; } catch (e) {}
+  if (new URLSearchParams(location.search).has("intro")) seen = false; // add ?intro to see it again
   if (reduceMotion || seen) {
     intro.hidden = true;
     introDone = true;
@@ -157,14 +230,17 @@ function playIntro() {
     return;
   }
   document.body.classList.add("intro-on");
-  timers.push(setTimeout(() => intro.classList.add("is-in"), 80));
-  timers.push(setTimeout(() => intro.classList.add("is-open"), 1000));
-  timers.push(setTimeout(finishIntro, 3300));
+  at(80, () => intro.classList.add("is-in"));
+  at(1000, () => { intro.classList.add("is-open"); turn(leaves[0]); });   // cover opens: the world map
+  at(2400, () => turn(leaves[1]));                                        // entries
+  at(3700, () => turn(leaves[2]));                                        // canvas of emotions + last page
+  at(4900, () => { const t = writeLastPage(); at(t + 500, finishIntro); }); // the pen writes
+  intro.querySelector(".intro-skip").addEventListener("click", finishIntro);
   intro.addEventListener("click", finishIntro);
   document.addEventListener("keydown", (e) => { if (!introDone && e.key === "Escape") finishIntro(); });
 }
 
-const coverImg = intro.querySelector(".cover-front img");
+const coverImg = intro.querySelector(".cover img");
 const whenReady = (fn) => {
   let started = false;
   const go = () => { if (!started) { started = true; fn(); } };

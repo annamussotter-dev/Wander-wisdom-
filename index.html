@@ -16,13 +16,36 @@
 
 <div class="intro" id="intro">
   <div class="book" aria-hidden="true">
-    <div class="book-page">
-      <svg class="book-path" viewBox="0 0 200 280" preserveAspectRatio="none"><path d="M30 240 C 60 180, 150 200, 120 130 S 60 60, 170 40" /></svg>
-      <p>Along the way,<br>it’s the people we meet<br>who make the greatest impact</p>
+    <!-- the last right-hand page: the pen writes here -->
+    <div class="page-base sheet">
+      <p class="w-label">Location / date:</p>
+      <p class="w-line"><span class="ink">wherever you go next</span></p>
+      <p class="w-label">Life is about…</p>
+      <p class="w-line"><span class="ink">…the people you meet.</span></p>
+      <svg class="pen" viewBox="0 0 40 160" aria-hidden="true"><path d="M14 0h12v118l-6 22-6-22z" fill="#111"/><path d="M14 104h12v14H14z" fill="#c9a24a"/><path d="M17 132l3 12 3-12z" fill="#555"/></svg>
     </div>
-    <div class="book-cover">
-      <div class="cover-front"><img src="images/cover.webp" alt="" width="650" height="910"></div>
-      <div class="cover-back"><p>Collected wisdom by:</p><span></span></div>
+    <!-- leaves flip one after another; front = right page, back = left page -->
+    <div class="leaf" style="--i:3">
+      <div class="face front sheet entry-page">
+        <p class="w-label">Location / date: <span class="hand">Chiang Mai, May 2024</span></p>
+        <p class="w-q">What did travelling teach you?</p>
+        <p class="hand w-a">That home is not a place. It’s the people who make you feel seen.</p>
+        <p class="w-sign">Name: <span class="hand">Niran</span></p>
+      </div>
+      <div class="face back"><img src="images/canvas.webp" alt="" width="650" height="910"></div>
+    </div>
+    <div class="leaf" style="--i:2">
+      <div class="face front"><img src="images/map-right.webp" alt="" width="650" height="910"></div>
+      <div class="face back sheet entry-page">
+        <p class="w-label">Location / date: <span class="hand">Lisbon, March 2024</span></p>
+        <p class="w-q">Life is about…</p>
+        <p class="hand w-a">Saying yes to the conversation you almost didn’t start.</p>
+        <p class="w-sign">Name: <span class="hand">Marta</span></p>
+      </div>
+    </div>
+    <div class="leaf" style="--i:1">
+      <div class="face front cover"><img src="images/cover.webp" alt="" width="650" height="910"></div>
+      <div class="face back"><img src="images/map-left.webp" alt="" width="650" height="910"></div>
     </div>
   </div>
   <button class="intro-skip" type="button">Skip intro</button>
@@ -58,7 +81,7 @@
 
     <div class="hero-text">
       <h1>Unlock the potential of your everyday encounters.</h1>
-      <p class="hero-sub">Every dot is a person who wrote in the journal. Tap one to read what they shared.</p>
+      <p class="hero-sub">Each pin is a person who wrote in the journal. Tap a pin to read what they shared.</p>
       <p class="example-note">These five entries are examples. Real pages are coming soon.</p>
     </div>
 
