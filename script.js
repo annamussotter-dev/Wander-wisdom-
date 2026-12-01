@@ -167,46 +167,11 @@ function startMap() {
   routeMask.style.strokeDashoffset = "0";
   setTimeout(() => map.classList.add("is-live"), 1900);
 }
-/* --- intro: the book opens, three pages turn, a pen writes, then the map --- */
+/* --- intro: the book opens on its world map, the people appear, then the real map --- */
 const intro = document.getElementById("intro");
-const leaves = [...intro.querySelectorAll(".leaf")]
-  .sort((x, y) => x.style.getPropertyValue("--i") - y.style.getPropertyValue("--i"));
 let introDone = false;
 const timers = [];
 const at = (ms, fn) => timers.push(setTimeout(fn, ms));
-
-function turn(leaf) {
-  leaf.classList.add("is-turning", "is-flipped");
-  setTimeout(() => leaf.classList.remove("is-turning"), 1050);
-}
-
-/* the pen writes each line on the last page; returns how long that takes */
-function writeLastPage() {
-  const page = intro.querySelector(".page-base");
-  const pen = intro.querySelector(".pen");
-  const pageBox = page.getBoundingClientRect();
-  const penBox = pen.getBoundingClientRect();
-  let delay = 0;
-  intro.querySelectorAll(".ink").forEach((ink) => {
-    const box = ink.getBoundingClientRect();
-    const x0 = box.left - pageBox.left, x1 = box.right - pageBox.left;
-    const y = box.bottom - pageBox.top - box.height * 0.25;
-    const duration = 1150;
-    ink.animate([{ clipPath: "inset(0 100% 0 0)" }, { clipPath: "inset(0 0% 0 0)" }],
-      { duration, delay, fill: "forwards", easing: "linear" });
-    const steps = 10, frames = [];
-    for (let i = 0; i <= steps; i++) {
-      const x = x0 + ((x1 - x0) * i) / steps - penBox.width / 2;
-      const wobble = i % 2 ? -3 : 2;
-      frames.push({ opacity: 1, transform: `translate(${x}px, ${y - penBox.height + wobble}px) rotate(22deg)` });
-    }
-    pen.animate(frames, { duration, delay, fill: "forwards", easing: "linear" });
-    delay += duration + 280;
-  });
-  pen.animate([{ opacity: 1 }, { opacity: 0, transform: getComputedStyle(pen).transform + " translateY(-30px)" }],
-    { duration: 350, delay: delay - 200, fill: "forwards" });
-  return delay;
-}
 
 function finishIntro() {
   if (introDone) return;
@@ -231,10 +196,9 @@ function playIntro() {
   }
   document.body.classList.add("intro-on");
   at(80, () => intro.classList.add("is-in"));
-  at(1000, () => { intro.classList.add("is-open"); turn(leaves[0]); });   // cover opens: the world map
-  at(2400, () => turn(leaves[1]));                                        // entries
-  at(3700, () => turn(leaves[2]));                                        // canvas of emotions + last page
-  at(4900, () => { const t = writeLastPage(); at(t + 500, finishIntro); }); // the pen writes
+  at(700, () => intro.classList.add("is-open"));    // the cover opens onto the world map
+  at(1700, () => intro.classList.add("is-pins"));   // the people and the travel line appear
+  at(3600, finishIntro);                            // glide into the homepage map
   intro.querySelector(".intro-skip").addEventListener("click", finishIntro);
   intro.addEventListener("click", finishIntro);
   document.addEventListener("keydown", (e) => { if (!introDone && e.key === "Escape") finishIntro(); });

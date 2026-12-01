@@ -16,37 +16,17 @@
 
 <div class="intro" id="intro">
   <div class="book" aria-hidden="true">
-    <!-- the last right-hand page: the pen writes here -->
-    <div class="page-base sheet">
-      <p class="w-label">Location / date:</p>
-      <p class="w-line"><span class="ink">wherever you go next</span></p>
-      <p class="w-label">Life is about…</p>
-      <p class="w-line"><span class="ink">…the people you meet.</span></p>
-      <svg class="pen" viewBox="0 0 40 160" aria-hidden="true"><path d="M14 0h12v118l-6 22-6-22z" fill="#111"/><path d="M14 104h12v14H14z" fill="#c9a24a"/><path d="M17 132l3 12 3-12z" fill="#555"/></svg>
-    </div>
-    <!-- leaves flip one after another; front = right page, back = left page -->
-    <div class="leaf" style="--i:3">
-      <div class="face front sheet entry-page">
-        <p class="w-label">Location / date: <span class="hand">Chiang Mai, May 2024</span></p>
-        <p class="w-q">What did travelling teach you?</p>
-        <p class="hand w-a">That home is not a place. It’s the people who make you feel seen.</p>
-        <p class="w-sign">Name: <span class="hand">Niran</span></p>
-      </div>
-      <div class="face back"><img src="images/canvas.webp" alt="" width="650" height="910"></div>
-    </div>
-    <div class="leaf" style="--i:2">
-      <div class="face front"><img src="images/map-right.webp" alt="" width="650" height="910"></div>
-      <div class="face back sheet entry-page">
-        <p class="w-label">Location / date: <span class="hand">Lisbon, March 2024</span></p>
-        <p class="w-q">Life is about…</p>
-        <p class="hand w-a">Saying yes to the conversation you almost didn’t start.</p>
-        <p class="w-sign">Name: <span class="hand">Marta</span></p>
-      </div>
-    </div>
-    <div class="leaf" style="--i:1">
+    <div class="page-base"><img src="images/map-right.webp" alt="" width="650" height="910"></div>
+    <div class="leaf">
       <div class="face front cover"><img src="images/cover.webp" alt="" width="650" height="910"></div>
       <div class="face back"><img src="images/map-left.webp" alt="" width="650" height="910"></div>
     </div>
+    <!-- the people appear on the book's own world map -->
+    <svg class="spread-pins" viewBox="0 0 1300 910" aria-hidden="true">
+      <defs><mask id="spRouteMask" maskUnits="userSpaceOnUse"><path class="sp-route-mask" d="M503 378 Q721 328 905 455 Q948 506 940 572 Q1034 583 1090 660 Q1073 690 1040 698"/></mask></defs>
+      <path class="sp-route" d="M503 378 Q721 328 905 455 Q948 506 940 572 Q1034 583 1090 660 Q1073 690 1040 698" mask="url(#spRouteMask)"/>
+      <g class="sp-pin" style="--c:#ff6b3d;--k:0"><circle class="sp-ring" cx="503" cy="378" r="24"/><circle class="sp-dot" cx="503" cy="378" r="13"/></g><g class="sp-pin" style="--c:#4fb3ff;--k:1"><circle class="sp-ring" cx="905" cy="455" r="24"/><circle class="sp-dot" cx="905" cy="455" r="13"/></g><g class="sp-pin" style="--c:#ff5c93;--k:2"><circle class="sp-ring" cx="940" cy="572" r="24"/><circle class="sp-dot" cx="940" cy="572" r="13"/></g><g class="sp-pin" style="--c:#ffc23d;--k:3"><circle class="sp-ring" cx="1090" cy="660" r="24"/><circle class="sp-dot" cx="1090" cy="660" r="13"/></g><g class="sp-pin" style="--c:#3ddc97;--k:4"><circle class="sp-ring" cx="1040" cy="698" r="24"/><circle class="sp-dot" cx="1040" cy="698" r="13"/></g>
+    </svg>
   </div>
   <button class="intro-skip" type="button">Skip intro</button>
 </div>
