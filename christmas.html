@@ -48,8 +48,7 @@
     }
     .cap.top { top: 9cqh; }
     .cap.bottom { bottom: 9cqh; }
-    .kicker { font-family: "Cormorant Garamond", Georgia, serif; font-style: italic; font-weight: 400; font-size: 6.4cqw; line-height: 1; color: var(--gold); margin: 0 0 3.4cqw; }
-    .kicker::after { content: ""; display: block; width: 9cqw; height: 1px; margin: 2.6cqw auto 0; background: var(--gold); opacity: 0.7; }
+    .kicker { font-family: "Cormorant Garamond", Georgia, serif; font-style: italic; font-weight: 400; font-size: 6.4cqw; line-height: 1; color: var(--gold); margin: 0 0 2cqw; }
     .big { font-family: "Cormorant Garamond", Georgia, serif; font-weight: 500; font-size: 11cqw; line-height: 1.02; margin: 0; letter-spacing: -0.005em; }
     .mid { font-family: "Cormorant Garamond", Georgia, serif; font-weight: 500; font-size: 8.8cqw; line-height: 1.05; margin: 0; }
     .brand { font-family: "Anton", Impact, sans-serif; text-transform: uppercase; font-size: 12cqw; line-height: 1; margin: 0; letter-spacing: 0.02em; }
@@ -65,7 +64,7 @@
       width: 46cqw; height: calc(46cqw * 1.4);
       margin: calc(46cqw * -0.7) 0 0 -23cqw;
       transform-style: preserve-3d;
-      transition: transform 1.4s cubic-bezier(.6,.05,.25,1);
+      transition: transform 1.1s cubic-bezier(.6,.05,.25,1);
       transform: translateY(9cqh) rotateX(14deg) rotateY(-38deg) rotateZ(-4deg) scale(0.86);
     }
     .stage.s1 .book-wrap { animation: float 3.2s ease-in-out infinite alternate; }
@@ -106,7 +105,7 @@
       position: absolute; inset: 0; transform-style: preserve-3d;
       transform-origin: left center;
       transform: translateZ(calc(var(--t) / 2)) rotateY(0deg);
-      transition: transform 1.5s cubic-bezier(.55,.06,.3,1);
+      transition: transform 1.2s cubic-bezier(.55,.06,.3,1);
     }
     .stage.s3 .cover, .stage.s4 .cover, .stage.s5 .cover { transform: translateZ(calc(var(--t) / 2)) rotateY(-178deg); }
     .cover .front { inset: 0; box-shadow: 0 0 0 1px rgba(0,0,0,0.06); }
@@ -115,20 +114,20 @@
     /* gift ribbon and bow */
     /* the ribbon is four pieces that meet at the knot; each one peels back over the edge of the book */
     .ribbon { position: absolute; z-index: 2; backface-visibility: visible;
-      transition: transform 1s cubic-bezier(.55,0,.35,1), opacity 0.5s ease 0.5s; }
+      transition: transform 0.8s cubic-bezier(.55,0,.35,1), opacity 0.4s ease 0.4s; }
     .ribbon.h { top: 46%; height: 6.5%; background: linear-gradient(0deg, #8f1b22, var(--red) 35%, #d4474e 55%, var(--red) 75%, #8f1b22); }
     .ribbon.v { left: 58%; width: 9%; background: linear-gradient(90deg, #8f1b22, var(--red) 35%, #d4474e 55%, var(--red) 75%, #8f1b22); }
     .ribbon.hl { left: -2%; width: 64.5%; transform-origin: 0 50%; }
     .ribbon.hr { left: 62.5%; right: -2%; transform-origin: 100% 50%; }
     .ribbon.vt { top: -2%; height: 51.2%; transform-origin: 50% 0; }
     .ribbon.vb { top: 49.2%; bottom: -2%; transform-origin: 50% 100%; }
-    .stage.untie .ribbon.hl { transform: rotateY(-120deg); opacity: 0; transition-delay: 0.5s, 1.1s; }
-    .stage.untie .ribbon.hr { transform: rotateY(120deg); opacity: 0; transition-delay: 0.6s, 1.2s; }
-    .stage.untie .ribbon.vt { transform: rotateX(120deg); opacity: 0; transition-delay: 1s, 1.6s; }
-    .stage.untie .ribbon.vb { transform: rotateX(-120deg); opacity: 0; transition-delay: 1.1s, 1.7s; }
+    .stage.untie .ribbon.hl { transform: rotateY(-120deg); opacity: 0; transition-delay: 0.3s, 0.8s; }
+    .stage.untie .ribbon.hr { transform: rotateY(120deg); opacity: 0; transition-delay: 0.35s, 0.85s; }
+    .stage.untie .ribbon.vt { transform: rotateX(120deg); opacity: 0; transition-delay: 0.6s, 1.1s; }
+    .stage.untie .ribbon.vb { transform: rotateX(-120deg); opacity: 0; transition-delay: 0.65s, 1.15s; }
 
     .bow { position: absolute; z-index: 3; left: 62.5%; top: 49.2%; width: 56%; transform: translate(-50%, -55%); overflow: visible; filter: drop-shadow(0 1cqw 1cqw rgba(0,0,0,0.3)); }
-    .bow g { transform-box: view-box; transform-origin: 100px 60px; transition: transform 0.7s cubic-bezier(.5,0,.3,1), opacity 0.45s ease; }
+    .bow g { transform-box: view-box; transform-origin: 100px 60px; transition: transform 0.5s cubic-bezier(.5,0,.3,1), opacity 0.45s ease; }
     .stage.untie .bow .loop-l { transform: rotate(-35deg) scale(0.15); opacity: 0; }
     .stage.untie .bow .loop-r { transform: rotate(35deg) scale(0.15); opacity: 0; }
     .stage.untie .bow .tails { transform: translateY(30px) rotate(8deg) scaleY(0.4); opacity: 0; transition-delay: 0.15s; }
@@ -139,9 +138,9 @@
     .spread-pins { position: absolute; top: 0; left: -100%; width: 200%; height: 100%; z-index: 4; overflow: visible; pointer-events: none; transform: translateZ(calc(var(--t) / 2 + 2px)); }
     .sp-route { fill: none; stroke: var(--pine); stroke-width: 4; stroke-dasharray: 10 10; stroke-linecap: round; }
     .sp-route-mask { fill: none; stroke: #fff; stroke-width: 34; stroke-dasharray: 2000; stroke-dashoffset: 2000; }
-    .stage.pins .sp-route-mask { stroke-dashoffset: 0; transition: stroke-dashoffset 1.4s cubic-bezier(.45,.05,.3,1); }
+    .stage.pins .sp-route-mask { stroke-dashoffset: 0; transition: stroke-dashoffset 1.1s cubic-bezier(.45,.05,.3,1); }
     .sp-pin { opacity: 0; transform-box: fill-box; transform-origin: center; transform: scale(0.2); }
-    .stage.pins .sp-pin { opacity: 1; transform: scale(1); transition: transform 0.45s cubic-bezier(.3,1.6,.5,1), opacity 0.2s; transition-delay: calc(var(--k) * 0.22s); }
+    .stage.pins .sp-pin { opacity: 1; transform: scale(1); transition: transform 0.45s cubic-bezier(.3,1.6,.5,1), opacity 0.2s; transition-delay: calc(var(--k) * 0.16s); }
     .stage.s5 .spread-pins, .stage.s6 .spread-pins { opacity: 0; }
     .sp-dot { fill: var(--c); stroke: #fff; stroke-width: 4; }
     .sp-ring { fill: var(--c); opacity: 0.28; }
@@ -152,7 +151,7 @@
       display: grid; grid-template-columns: repeat(3, 1fr); gap: 3cqw 3cqw;
     }
     .item { text-align: center; opacity: 0; transform: translateY(4cqw) scale(0.94); transition: opacity 0.4s ease, transform 0.6s cubic-bezier(.3,1.4,.5,1); }
-    .stage[data-scene="4"] .item { opacity: 1; transform: none; transition-delay: calc(var(--k) * 0.35s); }
+    .stage[data-scene="4"] .item { opacity: 1; transform: none; transition-delay: calc(var(--k) * 0.16s); }
     .item img { width: 100%; aspect-ratio: 650 / 910; object-fit: cover; display: block; background: #fff; border-radius: 0.6cqw; box-shadow: 0 2cqw 4cqw -1.5cqw rgba(0,0,0,0.55); }
     .note {
       aspect-ratio: 650 / 910; display: grid; place-items: center; border-radius: 0.6cqw;
@@ -178,6 +177,26 @@
     .stage[data-scene="5"] .polaroid { opacity: 1; transform: translate(-50%, 0) rotate(-4deg); }
     .stage[data-scene="5"] .polaroid.p2 { transform: translate(-50%, 0) rotate(6deg); }
     .polaroid::before { content: ""; position: absolute; top: -2.2cqw; left: 50%; width: 16cqw; height: 4.4cqw; transform: translateX(-50%) rotate(-3deg); background: rgba(240, 236, 226, 0.85); }
+
+    /* ---------- moments: photos float in one by one and drift slowly ---------- */
+    .moments { position: absolute; inset: 0; z-index: 4; pointer-events: none; }
+    .m {
+      position: absolute; left: var(--x); top: var(--y); width: var(--w);
+      aspect-ratio: 4 / 5; object-fit: cover;
+      border: 1.2cqw solid #fbf8f1; border-radius: 0.4cqw;
+      box-shadow: 0 3cqw 6cqw -2cqw rgba(0,0,0,0.6);
+      opacity: 0; transform: translate(0, 3cqh) rotate(var(--r)) scale(0.96);
+      transition: opacity 0.5s ease;
+    }
+    .stage[data-scene="5"] .m {
+      opacity: 1;
+      transition: opacity 0.6s ease calc(var(--k) * 0.38s);
+      animation: drift 3.6s ease-out calc(var(--k) * 0.38s) both;
+    }
+    @keyframes drift {
+      from { transform: translate(0, 3cqh) rotate(var(--r)) scale(0.96); }
+      to   { transform: translate(var(--dx), var(--dy)) rotate(var(--r)) scale(1); }
+    }
 
     /* ---------- final card ---------- */
     .final { top: auto; bottom: 6cqh; }
@@ -211,7 +230,7 @@
     <!-- 1 -->
     <div class="cap top c1">
       <p class="kicker">This Christmas</p>
-      <h1 class="big">A gift with meaning.</h1>
+      <h1 class="big">Looking for a gift?</h1>
     </div>
     <!-- 2 -->
     <div class="cap top c2">
@@ -243,8 +262,13 @@
       <p class="kicker">Collected wisdom</p>
       <h2 class="mid">Capture the sparks of every encounter.</h2>
     </div>
-    <figure class="polaroid p2"><img src="images/wisdom-drawing.webp" alt=""><figcaption>happiness, drawn</figcaption></figure>
-    <figure class="polaroid"><img src="images/wisdom-entries-water.webp" alt=""><figcaption>written on the road</figcaption></figure>
+    <div class="moments" aria-hidden="true">
+      <img class="m" style="--k:0;--x:8cqw;--y:28cqh;--w:40cqw;--r:-5deg;--dx:2cqw;--dy:-1.5cqh" src="images/wisdom-entries-water.webp" alt="">
+      <img class="m" style="--k:1;--x:52cqw;--y:24cqh;--w:38cqw;--r:4deg;--dx:-2cqw;--dy:1.5cqh" src="images/anna-with-journal.webp" alt="">
+      <img class="m" style="--k:2;--x:14cqw;--y:51cqh;--w:34cqw;--r:3deg;--dx:-1.5cqw;--dy:-1cqh" src="images/wisdom-entry-left.webp" alt="">
+      <img class="m" style="--k:3;--x:50cqw;--y:49cqh;--w:40cqw;--r:-3deg;--dx:2cqw;--dy:-1.5cqh" src="images/wisdom-drawing.webp" alt="">
+      <img class="m" style="--k:4;--x:31cqw;--y:37cqh;--w:38cqw;--r:-1deg;--dx:0cqw;--dy:-2cqh" src="images/wisdom-entry-right.webp" alt="">
+    </div>
     <div class="cap bottom c5">
       <p class="body">Page by page, it becomes a physical collection of wisdom from the people met along the way.</p>
     </div>
@@ -331,14 +355,14 @@
       timers.forEach(clearTimeout); timers = [];
       stage.className = "stage"; stage.dataset.scene = "0";
       void stage.offsetWidth;
-      at(300, () => scene(1));                                   // the wrapped gift
-      at(3600, () => scene(2));                                  // book turns to the front
-      at(4500, () => stage.classList.add("untie"));              // the bow unties, the ribbon unfolds
-      at(7100, () => { scene(3); stage.classList.remove("s1", "s2"); }); // the book opens on the map
-      at(8400, () => stage.classList.add("pins"));               // the people appear
-      at(12100, () => scene(4));                                  // what's inside
-      at(17500, () => scene(5));                                  // collected wisdom
-      at(21700, () => { stage.className = "stage"; scene(6); });  // a gift to keep, price
+      at(100, () => scene(1));                                   // "Looking for a gift?"
+      at(1500, () => scene(2));                                  // the book turns to the front
+      at(1800, () => stage.classList.add("untie"));              // the bow unties, the ribbon unfolds
+      at(3300, () => { scene(3); stage.classList.remove("s1", "s2"); }); // the book opens on the map
+      at(4100, () => stage.classList.add("pins"));               // the people appear
+      at(6200, () => scene(4));                                   // what's inside
+      at(8900, () => scene(5));                                   // moments you collect
+      at(12100, () => { stage.className = "stage"; scene(6); });  // a gift to keep, price
     }
     document.getElementById("replay").addEventListener("click", play);
     const ready = document.fonts ? document.fonts.ready : Promise.resolve();
