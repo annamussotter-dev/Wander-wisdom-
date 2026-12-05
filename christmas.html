@@ -1,0 +1,335 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Wander Wisdom – a Christmas gift with meaning</title>
+  <meta name="description" content="Looking for a Christmas gift? Wander Wisdom is a travel journal the people you meet write in. A5 softcover, 88 pages, €17.">
+  <meta name="theme-color" content="#0f2f25">
+  <meta property="og:title" content="Wander Wisdom – a Christmas gift with meaning">
+  <meta property="og:description" content="A travel journal the people you meet write in. €17.">
+  <meta property="og:image" content="images/cover.webp">
+  <style>
+    @font-face { font-family: "Anton"; src: url("assets/fonts/anton-latin-400-normal.woff2") format("woff2"); font-display: block; }
+    @font-face { font-family: "Jost"; src: url("assets/fonts/jost-latin-400-normal.woff2") format("woff2"); font-weight: 400; font-display: block; }
+    @font-face { font-family: "Jost"; src: url("assets/fonts/jost-latin-500-normal.woff2") format("woff2"); font-weight: 500; font-display: block; }
+    @font-face { font-family: "Nanum Pen Script"; src: url("assets/fonts/nanum-pen-script-latin-400-normal.woff2") format("woff2"); font-display: block; }
+
+    :root {
+      --pine: #0f2f25;        /* deep evergreen */
+      --pine-light: #1d4c3c;
+      --red: #c22a32;         /* ribbon red */
+      --gold: #e2bf6a;        /* warm gold */
+      --snow: #ffffff;
+      --ink: #111111;
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; height: 100%; background: #0a2019; }
+    body { display: grid; place-items: center; overflow: hidden; font-family: "Jost", system-ui, sans-serif; color: var(--snow); }
+
+    /* the whole story plays inside one portrait stage (9:16), like a story or reel */
+    .stage {
+      position: relative; overflow: hidden;
+      height: min(100svh, 177.78vw); aspect-ratio: 9 / 16;
+      background: radial-gradient(120% 70% at 50% 42%, var(--pine-light) 0%, var(--pine) 60%, #0a2019 100%);
+      container-type: size;
+      perspective: 260cqw;
+    }
+    canvas.snow { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 1; }
+
+    /* ---------- captions ---------- */
+    .cap {
+      position: absolute; left: 8cqw; right: 8cqw; z-index: 5; text-align: center;
+      opacity: 0; transform: translateY(3cqw); transition: opacity 0.35s ease, transform 0.35s ease;
+      pointer-events: none;
+    }
+    .cap.top { top: 9cqh; }
+    .cap.bottom { bottom: 9cqh; }
+    .kicker { font-family: "Nanum Pen Script", cursive; font-size: 9cqw; line-height: 1; color: var(--gold); margin: 0 0 2cqw; }
+    .big { font-family: "Anton", Impact, sans-serif; text-transform: uppercase; font-size: 10.5cqw; line-height: 0.95; margin: 0; letter-spacing: 0.01em; }
+    .mid { font-family: "Anton", Impact, sans-serif; text-transform: uppercase; font-size: 8cqw; line-height: 1; margin: 0; }
+    .body { font-size: 4.6cqw; line-height: 1.4; margin: 3cqw 0 0; color: rgba(255,255,255,0.9); }
+    .stage[data-scene="1"] .c1, .stage[data-scene="2"] .c2, .stage[data-scene="3"] .c3,
+    .stage[data-scene="3"] .c3b, .stage[data-scene="4"] .c4, .stage[data-scene="5"] .c5, .stage[data-scene="6"] .c6 {
+      opacity: 1; transform: none; transition: opacity 0.7s ease 0.3s, transform 0.7s ease 0.3s;
+    }
+
+    /* ---------- the 3D book ---------- */
+    .book-wrap {
+      position: absolute; left: 50%; top: 50%; z-index: 3;
+      width: 46cqw; height: calc(46cqw * 1.4);
+      margin: calc(46cqw * -0.7) 0 0 -23cqw;
+      transform-style: preserve-3d;
+      transition: transform 1.4s cubic-bezier(.6,.05,.25,1);
+      transform: translateY(9cqh) rotateX(14deg) rotateY(-38deg) rotateZ(-4deg) scale(0.86);
+    }
+    .stage.s1 .book-wrap { animation: float 3.2s ease-in-out infinite alternate; }
+    @keyframes float { to { translate: 0 -1.6cqh; } }
+    .stage.s2 .book-wrap { animation: none; transform: translateY(10cqh) rotateX(4deg) rotateY(0deg) rotateZ(0deg) scale(0.9); }
+    .stage.s3 .book-wrap { transform: translateX(23cqw) translateY(0) rotateX(6deg) scale(0.92); }
+    .stage.s4 .book-wrap { transform: translateX(23cqw) translateY(-17cqh) rotateX(6deg) scale(0.62); }
+    .stage.s5 .book-wrap { transform: translateX(23cqw) translateY(-26cqh) rotateX(6deg) scale(0.42); opacity: 0; transition: transform 1.2s ease, opacity 0.6s ease; }
+    .stage.s6 .book-wrap { transform: translateY(-6cqh) rotateX(10deg) rotateY(-24deg) scale(0.78); opacity: 1; }
+
+    .book { position: absolute; inset: 0; transform-style: preserve-3d; --t: 3.4cqw; }
+    .face { position: absolute; backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+    .face img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    /* page block: the first inside page lies on it */
+    .pages { inset: 0; transform: translateZ(calc(var(--t) / 2 - 1px)); background: #fff; }
+    .back { inset: 0; transform: rotateY(180deg) translateZ(calc(var(--t) / 2)); background: #f2f2f0; }
+    .spine {
+      top: 0; left: 0; width: var(--t); height: 100%;
+      transform-origin: left center; transform: translateZ(calc(var(--t) / 2)) rotateY(-90deg);
+      background: #f4f4f2; display: grid; place-items: center;
+      box-shadow: inset 0 0 0.8cqw rgba(0,0,0,0.25);
+    }
+    .spine span { writing-mode: vertical-rl; transform: rotate(180deg); font-family: "Anton", sans-serif; font-size: 2.2cqw; color: #222; letter-spacing: 0.05em; }
+    .edge {
+      top: 0; right: 0; width: var(--t); height: 100%;
+      transform-origin: right center; transform: translateZ(calc(var(--t) / 2)) rotateY(90deg);
+      background: repeating-linear-gradient(90deg, #fff 0 0.25cqw, #e7e7e3 0.25cqw 0.4cqw);
+    }
+    .edge-top, .edge-bottom {
+      left: 0; width: 100%; height: var(--t);
+      background: repeating-linear-gradient(0deg, #fff 0 0.25cqw, #e7e7e3 0.25cqw 0.4cqw);
+    }
+    .edge-top { top: 0; transform-origin: center top; transform: translateZ(calc(var(--t) / 2)) rotateX(90deg); }
+    .edge-bottom { bottom: 0; transform-origin: center bottom; transform: translateZ(calc(var(--t) / 2)) rotateX(-90deg); }
+
+    /* the front cover opens like a door */
+    .cover {
+      position: absolute; inset: 0; transform-style: preserve-3d;
+      transform-origin: left center;
+      transform: translateZ(calc(var(--t) / 2)) rotateY(0deg);
+      transition: transform 1.5s cubic-bezier(.55,.06,.3,1);
+    }
+    .stage.s3 .cover, .stage.s4 .cover, .stage.s5 .cover { transform: translateZ(calc(var(--t) / 2)) rotateY(-178deg); }
+    .cover .front { inset: 0; box-shadow: 0 0 0 1px rgba(0,0,0,0.06); }
+    .cover .inside { inset: 0; transform: rotateY(180deg); background: #fff; }
+
+    /* gift ribbon and bow */
+    .ribbon { position: absolute; z-index: 2; background: linear-gradient(90deg, #a51f27, var(--red) 40%, #d8434a 60%, var(--red)); transition: transform 0.9s cubic-bezier(.5,0,.3,1), opacity 0.6s ease; }
+    .ribbon.v { top: -2%; bottom: -2%; left: 58%; width: 9%; }
+    .ribbon.h { left: -2%; right: -2%; top: 46%; height: 6.5%; background: linear-gradient(0deg, #a51f27, var(--red) 40%, #d8434a 60%, var(--red)); }
+    .bow { position: absolute; z-index: 3; left: 62.5%; top: 49.2%; width: 56%; transform: translate(-50%, -55%); transition: transform 0.8s cubic-bezier(.5,0,.3,1), opacity 0.5s ease; filter: drop-shadow(0 1cqw 1cqw rgba(0,0,0,0.3)); }
+    .stage.s2.untie .ribbon.v { transform: translateY(-140%); opacity: 0; }
+    .stage.s2.untie .ribbon.h { transform: translateX(140%); opacity: 0; }
+    .stage.s2.untie .bow { transform: translate(-50%, -260%) rotate(25deg) scale(0.6); opacity: 0; }
+    .stage.s3 .ribbon, .stage.s3 .bow, .stage.s4 .ribbon, .stage.s4 .bow, .stage.s5 .ribbon, .stage.s5 .bow { opacity: 0; }
+    .stage.s6 .ribbon, .stage.s6 .bow { opacity: 1; transform: none; }
+    .stage.s6 .bow { transform: translate(-50%, -55%); }
+    .stage.s6 .cover { transform: translateZ(calc(var(--t) / 2)) rotateY(0deg); }
+
+    /* pins appear on the book's own world map */
+    .spread-pins { position: absolute; top: 0; left: -100%; width: 200%; height: 100%; z-index: 4; overflow: visible; pointer-events: none; transform: translateZ(calc(var(--t) / 2 + 2px)); }
+    .sp-route { fill: none; stroke: var(--pine); stroke-width: 4; stroke-dasharray: 10 10; stroke-linecap: round; }
+    .sp-route-mask { fill: none; stroke: #fff; stroke-width: 34; stroke-dasharray: 2000; stroke-dashoffset: 2000; }
+    .stage.pins .sp-route-mask { stroke-dashoffset: 0; transition: stroke-dashoffset 1.4s cubic-bezier(.45,.05,.3,1); }
+    .sp-pin { opacity: 0; transform-box: fill-box; transform-origin: center; transform: scale(0.2); }
+    .stage.pins .sp-pin { opacity: 1; transform: scale(1); transition: transform 0.45s cubic-bezier(.3,1.6,.5,1), opacity 0.2s; transition-delay: calc(var(--k) * 0.22s); }
+    .stage.s5 .spread-pins, .stage.s6 .spread-pins { opacity: 0; }
+    .sp-dot { fill: var(--c); stroke: #fff; stroke-width: 4; }
+    .sp-ring { fill: var(--c); opacity: 0.28; }
+
+    /* ---------- what's inside ---------- */
+    .inside-grid {
+      position: absolute; left: 6cqw; right: 6cqw; top: 41cqh; z-index: 4;
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 3cqw 3cqw;
+    }
+    .item { text-align: center; opacity: 0; transform: translateY(4cqw) scale(0.94); transition: opacity 0.4s ease, transform 0.6s cubic-bezier(.3,1.4,.5,1); }
+    .stage[data-scene="4"] .item { opacity: 1; transform: none; transition-delay: calc(var(--k) * 0.35s); }
+    .item img { width: 100%; aspect-ratio: 650 / 910; object-fit: cover; display: block; background: #fff; border-radius: 0.6cqw; box-shadow: 0 2cqw 4cqw -1.5cqw rgba(0,0,0,0.55); }
+    .note {
+      aspect-ratio: 650 / 910; display: grid; place-items: center; border-radius: 0.6cqw;
+      background: #fff radial-gradient(circle, #d4d4d4 0.25cqw, transparent 0.3cqw) 0 0 / 2.6cqw 2.6cqw;
+      color: #1b2a8a; font-family: "Nanum Pen Script", cursive; font-size: 7cqw; line-height: 0.95;
+      box-shadow: 0 2cqw 4cqw -1.5cqw rgba(0,0,0,0.55);
+    }
+    .item p { margin: 1.6cqw 0 0; font-size: 3.4cqw; line-height: 1.2; font-weight: 500; }
+    .item p span { display: block; font-weight: 400; color: rgba(255,255,255,0.75); font-size: 2.9cqw; }
+
+    /* ---------- real entries ---------- */
+    .polaroid {
+      position: absolute; z-index: 4; left: 50%; top: 33cqh; width: 56cqw;
+      background: #fff; padding: 2.4cqw 2.4cqw 7cqw; color: var(--ink);
+      box-shadow: 0 4cqw 8cqw -2cqw rgba(0,0,0,0.6);
+      transform: translate(-50%, 8cqw) rotate(-3deg); opacity: 0;
+      transition: transform 0.9s cubic-bezier(.3,1.3,.5,1), opacity 0.5s ease;
+    }
+    .polaroid img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; display: block; }
+    .polaroid figcaption { position: absolute; left: 0; right: 0; bottom: 1.6cqw; text-align: center; font-family: "Nanum Pen Script", cursive; font-size: 6cqw; }
+    .polaroid.p2 { left: 64%; top: 27cqh; width: 40cqw; transform: translate(-50%, 8cqw) rotate(5deg); }
+    .stage[data-scene="5"] .polaroid.p2 { transition-delay: 0.35s; }
+    .stage[data-scene="5"] .polaroid { opacity: 1; transform: translate(-50%, 0) rotate(-4deg); }
+    .stage[data-scene="5"] .polaroid.p2 { transform: translate(-50%, 0) rotate(6deg); }
+    .polaroid::before { content: ""; position: absolute; top: -2.2cqw; left: 50%; width: 16cqw; height: 4.4cqw; transform: translateX(-50%) rotate(-3deg); background: rgba(240, 236, 226, 0.85); }
+
+    /* ---------- final card ---------- */
+    .final { top: auto; bottom: 6cqh; }
+    .price { font-family: "Anton", sans-serif; font-size: 16cqw; line-height: 1; color: var(--gold); margin: 1cqw 0 0; }
+    .facts { margin: 1.5cqw 0 0; font-size: 4cqw; line-height: 1.45; color: rgba(255,255,255,0.9); }
+    .order {
+      display: inline-block; margin-top: 4cqw; padding: 3cqw 6cqw;
+      background: var(--red); color: #fff; text-decoration: none;
+      font-weight: 500; font-size: 4.4cqw; border-radius: 10cqw;
+      box-shadow: 0 1.5cqw 4cqw -1cqw rgba(0,0,0,0.5);
+      pointer-events: auto;
+    }
+    .stage[data-scene="6"] .final .order { animation: nudge 1.6s ease-in-out 1.2s infinite; }
+    @keyframes nudge { 50% { transform: scale(1.05); } }
+    .replay {
+      position: absolute; z-index: 9; right: 4cqw; top: 3cqw;
+      background: rgba(255,255,255,0.12); color: #fff; border: 1px solid rgba(255,255,255,0.35);
+      font: 500 3.2cqw "Jost", sans-serif; padding: 1.6cqw 3.4cqw; border-radius: 6cqw; cursor: pointer;
+      opacity: 0; transition: opacity 0.4s; pointer-events: none;
+    }
+    .stage[data-scene="6"] .replay { opacity: 1; pointer-events: auto; }
+    .video-mode .replay { display: none; }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { transition-duration: 0.01ms !important; animation: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <main class="stage" id="stage" data-scene="0" aria-label="Wander Wisdom as a Christmas gift">
+    <canvas class="snow" id="snow" aria-hidden="true"></canvas>
+
+    <!-- 1 -->
+    <div class="cap top c1">
+      <p class="kicker">this Christmas</p>
+      <h1 class="big">Looking for a gift with meaning?</h1>
+    </div>
+    <!-- 2 -->
+    <div class="cap top c2">
+      <p class="kicker">for the traveller in your life</p>
+      <h2 class="big">A journal the world writes in.</h2>
+    </div>
+    <!-- 3 -->
+    <div class="cap top c3">
+      <p class="kicker">Wander Wisdom</p>
+      <h2 class="mid">Every person they meet adds a page.</h2>
+    </div>
+    <div class="cap bottom c3b">
+      <p class="body">Advice, life lessons and favourite places, in the handwriting of the people they meet along the way.</p>
+    </div>
+    <!-- 4 -->
+    <div class="cap top c4" style="top: 6cqh">
+      <h2 class="mid">What's inside</h2>
+    </div>
+    <div class="inside-grid" aria-label="What's inside the journal">
+      <div class="item" style="--k:0"><img src="images/profile.webp" alt=""><p>Your profile<span>who they are today</span></p></div>
+      <div class="item" style="--k:1"><img src="images/map-left.webp" alt=""><p>World map<span>to mark every encounter</span></p></div>
+      <div class="item" style="--k:2"><img src="images/questionnaire-35.webp" alt=""><p>7 questionnaires<span>for the people they meet</span></p></div>
+      <div class="item" style="--k:3"><div class="note">Hidden<br>gems</div><p>Hidden gems<span>places others love</span></p></div>
+      <div class="item" style="--k:4"><img src="images/canvas.webp" alt=""><p>Canvas of emotions<span>drawings, not words</span></p></div>
+      <div class="item" style="--k:5"><div class="note">20<br>prompts</div><p>20 prompts<span>for deeper questions</span></p></div>
+    </div>
+    <!-- 5 -->
+    <div class="cap top c5">
+      <p class="kicker">real pages, real people</p>
+      <h2 class="mid">Strangers become stories.</h2>
+    </div>
+    <figure class="polaroid p2"><img src="images/wisdom-drawing.webp" alt=""><figcaption>happiness, drawn</figcaption></figure>
+    <figure class="polaroid"><img src="images/wisdom-entries-water.webp" alt=""><figcaption>written on the road</figcaption></figure>
+    <div class="cap bottom c5">
+      <p class="body">A gift they will carry everywhere, and keep forever.</p>
+    </div>
+    <!-- 6 -->
+    <div class="cap top c6" style="top: 7cqh">
+      <p class="kicker">the perfect Christmas gift</p>
+      <h2 class="big">Wander Wisdom</h2>
+    </div>
+    <div class="cap final c6">
+      <p class="price">€17</p>
+      <p class="facts">A5 softcover, 88 pages<br>For the gap year, the semester abroad or the next big trip<br>Shipping: Germany €2, Europe €5</p>
+      <a class="order" href="https://www.instagram.com/anna_.mst/" target="_blank" rel="noopener">Order now on Instagram @anna_.mst</a>
+    </div>
+
+    <!-- the book -->
+    <div class="book-wrap" aria-hidden="true">
+      <div class="book">
+        <div class="face back"></div>
+        <div class="face spine"><span>WANDER WISDOM</span></div>
+        <div class="face edge"></div>
+        <div class="face edge-top"></div>
+        <div class="face edge-bottom"></div>
+        <div class="face pages"><img src="images/map-right.webp" alt=""></div>
+        <svg class="spread-pins" viewBox="0 0 1300 910">
+          <defs><mask id="spRouteMask" maskUnits="userSpaceOnUse"><path class="sp-route-mask" d="M503 378 Q743 245 905 455 Q969 470 940 572 Q975 650 1090 660 Q1101 716 1040 698"/></mask></defs>
+          <path class="sp-route" d="M503 378 Q743 245 905 455 Q969 470 940 572 Q975 650 1090 660 Q1101 716 1040 698" mask="url(#spRouteMask)"/>
+          <g class="sp-pin" style="--c:#ff6b3d;--k:0"><circle class="sp-ring" cx="503" cy="378" r="26"/><circle class="sp-dot" cx="503" cy="378" r="14"/></g>
+          <g class="sp-pin" style="--c:#4fb3ff;--k:1"><circle class="sp-ring" cx="905" cy="455" r="26"/><circle class="sp-dot" cx="905" cy="455" r="14"/></g>
+          <g class="sp-pin" style="--c:#ff5c93;--k:2"><circle class="sp-ring" cx="940" cy="572" r="26"/><circle class="sp-dot" cx="940" cy="572" r="14"/></g>
+          <g class="sp-pin" style="--c:#ffc23d;--k:3"><circle class="sp-ring" cx="1090" cy="660" r="26"/><circle class="sp-dot" cx="1090" cy="660" r="14"/></g>
+          <g class="sp-pin" style="--c:#3ddc97;--k:4"><circle class="sp-ring" cx="1040" cy="698" r="26"/><circle class="sp-dot" cx="1040" cy="698" r="14"/></g>
+        </svg>
+        <div class="cover">
+          <div class="face front"><img src="images/cover.webp" alt=""></div>
+          <div class="face inside"><img src="images/map-left.webp" alt=""></div>
+          <div class="ribbon v"></div>
+          <div class="ribbon h"></div>
+          <svg class="bow" viewBox="0 0 200 120" aria-hidden="true">
+            <path d="M100 60 C70 10, 15 5, 20 45 C24 75, 70 72, 100 60Z" fill="#c22a32"/>
+            <path d="M100 60 C130 10, 185 5, 180 45 C176 75, 130 72, 100 60Z" fill="#c22a32"/>
+            <path d="M100 60 C80 30, 40 25, 40 45 C42 62, 75 64, 100 60Z" fill="#a51f27"/>
+            <path d="M100 60 C120 30, 160 25, 160 45 C158 62, 125 64, 100 60Z" fill="#a51f27"/>
+            <path d="M92 62 L70 118 L84 112 L94 118 L100 66Z M108 62 L130 118 L116 112 L106 118 L100 66Z" fill="#b2232b"/>
+            <circle cx="100" cy="60" r="13" fill="#d8434a"/>
+          </svg>
+        </div>
+      </div>
+    </div>
+
+    <button class="replay" id="replay" type="button">Play again</button>
+  </main>
+
+  <script>
+    const stage = document.getElementById("stage");
+    const params = new URLSearchParams(location.search);
+    if (params.has("video")) document.body.classList.add("video-mode");
+
+    /* ---------- falling snow ---------- */
+    const canvas = document.getElementById("snow"), ctx = canvas.getContext("2d");
+    let flakes = [];
+    function sizeSnow() {
+      const r = stage.getBoundingClientRect(), dpr = Math.min(window.devicePixelRatio || 1, 2);
+      canvas.width = r.width * dpr; canvas.height = r.height * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      flakes = Array.from({ length: 90 }, () => ({ x: Math.random() * r.width, y: Math.random() * r.height, r: Math.random() * 2.2 + 0.6, s: Math.random() * 0.6 + 0.3, d: Math.random() * Math.PI * 2 }));
+    }
+    function snow() {
+      const w = canvas.clientWidth, h = canvas.clientHeight;
+      ctx.clearRect(0, 0, w, h); ctx.fillStyle = "rgba(255,255,255,0.85)";
+      for (const f of flakes) {
+        f.y += f.s; f.d += 0.01; f.x += Math.sin(f.d) * 0.3;
+        if (f.y > h + 4) { f.y = -4; f.x = Math.random() * w; }
+        ctx.beginPath(); ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2); ctx.fill();
+      }
+      requestAnimationFrame(snow);
+    }
+    sizeSnow(); window.addEventListener("resize", sizeSnow);
+    if (!matchMedia("(prefers-reduced-motion: reduce)").matches) snow();
+
+    /* ---------- the story, scene by scene ---------- */
+    let timers = [];
+    const at = (ms, fn) => timers.push(setTimeout(fn, ms));
+    const scene = (n) => { stage.dataset.scene = n; stage.classList.add("s" + n); };
+    function play() {
+      timers.forEach(clearTimeout); timers = [];
+      stage.className = "stage"; stage.dataset.scene = "0";
+      void stage.offsetWidth;
+      at(300, () => scene(1));                                   // wrapped gift: "Looking for a gift?"
+      at(3600, () => scene(2));                                  // book turns to the front
+      at(4600, () => stage.classList.add("untie"));              // the ribbon comes off
+      at(6400, () => { scene(3); stage.classList.remove("s1", "s2"); }); // the book opens on the map
+      at(7700, () => stage.classList.add("pins"));               // the people appear
+      at(11400, () => scene(4));                                  // what's inside
+      at(16800, () => scene(5));                                  // real entries
+      at(20800, () => { stage.className = "stage"; scene(6); });  // gift card + price
+    }
+    document.getElementById("replay").addEventListener("click", play);
+    const ready = document.fonts ? document.fonts.ready : Promise.resolve();
+    Promise.all([ready, ...[...document.images].map((i) => i.decode().catch(() => {}))]).then(play);
+  </script>
+</body>
+</html>
