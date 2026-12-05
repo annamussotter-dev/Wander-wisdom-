@@ -67,7 +67,18 @@
       transition: transform 1.4s cubic-bezier(.6,.05,.25,1);
       transform: translateY(9cqh) rotateX(14deg) rotateY(-38deg) rotateZ(-4deg) scale(0.86);
     }
-    .stage.s1 .book-wrap { animation: float 3.2s ease-in-out infinite alternate; }
+    /* opening: the book zooms in from far away with a turn, overshoots a little and settles */
+    .stage[data-scene="0"] .book-wrap { opacity: 0; transition: none; }
+    .stage[data-scene="1"] .book-wrap { animation: zoomin 1.9s cubic-bezier(.3,.7,.2,1) both, float 3.2s ease-in-out 1.9s infinite alternate; }
+    @keyframes zoomin {
+      0%   { opacity: 0; transform: translateY(0) rotateX(30deg) rotateY(-200deg) rotateZ(-12deg) scale(0.06); }
+      12%  { opacity: 1; }
+      55%  { transform: translateY(3cqh) rotateX(6deg) rotateY(-12deg) rotateZ(-2deg) scale(1.55); }
+      100% { opacity: 1; transform: translateY(9cqh) rotateX(14deg) rotateY(-38deg) rotateZ(-4deg) scale(0.86); }
+    }
+    .stage[data-scene="1"] .glow { animation: flare 1.6s ease-out 0.5s both, breathe 6s ease-in-out 2.1s infinite alternate; }
+    @keyframes flare { from { transform: translate(-50%, -50%) scale(0.4); opacity: 0; } 40% { opacity: 1.4; } to { transform: translate(-50%, -50%) scale(1); opacity: 1; } }
+    .stage[data-scene="1"] .c1 { transition-delay: 1.3s, 1.3s, 1.3s; }
     @keyframes float { to { translate: 0 -1.6cqh; } }
     .stage.s2 .book-wrap { animation: none; transform: translateY(10cqh) rotateX(4deg) rotateY(0deg) rotateZ(0deg) scale(0.9); }
     .stage.s3 .book-wrap { transform: translateX(21.2cqw) translateY(2cqh) rotateX(6deg) scale(0.92); }
@@ -374,14 +385,14 @@
       timers.forEach(clearTimeout); timers = [];
       stage.className = "stage"; stage.dataset.scene = "0";
       void stage.offsetWidth;
-      at(200, () => scene(1));                                   // "Looking for a meaningful gift?"
-      at(3000, () => scene(2));                                  // the book turns: what it is
-      at(3700, () => stage.classList.add("untie"));              // the bow unties, the ribbon unfolds
-      at(6600, () => { scene(3); stage.classList.remove("s1", "s2"); }); // the book opens on the map
-      at(7600, () => stage.classList.add("pins"));               // the people appear
-      at(10000, () => scene(4));                                  // what's inside
-      at(13400, () => scene(5));                                  // moments you collect
-      at(17000, () => { stage.className = "stage"; scene(6); });  // a gift to keep, price
+      at(200, () => scene(1));                                   // the book zooms in, "Looking for a meaningful gift?"
+      at(3600, () => scene(2));                                  // the book turns: what it is
+      at(4300, () => stage.classList.add("untie"));              // the bow unties, the ribbon unfolds
+      at(7200, () => { scene(3); stage.classList.remove("s1", "s2"); }); // the book opens on the map
+      at(8200, () => stage.classList.add("pins"));               // the people appear
+      at(10600, () => scene(4));                                  // what's inside
+      at(14000, () => scene(5));                                  // moments you collect
+      at(17600, () => { stage.className = "stage"; scene(6); });  // a gift to keep, price
     }
     document.getElementById("replay").addEventListener("click", play);
     const ready = document.fonts ? document.fonts.ready : Promise.resolve();
