@@ -4,10 +4,10 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Wander Wisdom – a Christmas gift with meaning</title>
-  <meta name="description" content="Looking for a Christmas gift? Wander Wisdom is a travel journal the people you meet write in. A5 softcover, 88 pages, €17.">
+  <meta name="description" content="Looking for a Christmas gift? Wander Wisdom is a travel journal the people you meet write in. A5 softcover, 88 pages, €15.">
   <meta name="theme-color" content="#0f2f25">
   <meta property="og:title" content="Wander Wisdom – a Christmas gift with meaning">
-  <meta property="og:description" content="A travel journal the people you meet write in. €17.">
+  <meta property="og:description" content="A travel journal the people you meet write in. €15.">
   <meta property="og:image" content="images/cover.webp">
   <style>
     @font-face { font-family: "Anton"; src: url("assets/fonts/anton-latin-400-normal.woff2") format("woff2"); font-display: block; }
@@ -68,13 +68,15 @@
       transform: translateY(9cqh) rotateX(14deg) rotateY(-38deg) rotateZ(-4deg) scale(0.86);
     }
     /* opening: the book zooms in from far away with a turn, overshoots a little and settles */
-    .stage[data-scene="0"] .book-wrap { opacity: 0; transition: none; }
-    .stage[data-scene="1"] .book-wrap { animation: zoomin 1.9s cubic-bezier(.3,.7,.2,1) both, float 3.2s ease-in-out 1.9s infinite alternate; }
+    /* the zoom runs on the inner book and ends at "no change", so the outer turns stay smooth */
+    .stage[data-scene="0"] .book { opacity: 0; }
+    .book { animation: float 3.2s ease-in-out infinite alternate; }
+    .stage.go .book { animation: zoomin 1.9s cubic-bezier(.3,.7,.2,1) both, float 3.2s ease-in-out 1.9s infinite alternate; }
     @keyframes zoomin {
-      0%   { opacity: 0; transform: translateY(0) rotateX(30deg) rotateY(-200deg) rotateZ(-12deg) scale(0.06); }
+      0%   { opacity: 0; transform: translateY(-9cqh) rotateX(16deg) rotateY(-162deg) rotateZ(-8deg) scale(0.07); }
       12%  { opacity: 1; }
-      55%  { transform: translateY(3cqh) rotateX(6deg) rotateY(-12deg) rotateZ(-2deg) scale(1.55); }
-      100% { opacity: 1; transform: translateY(9cqh) rotateX(14deg) rotateY(-38deg) rotateZ(-4deg) scale(0.86); }
+      55%  { transform: translateY(-6cqh) rotateX(-8deg) rotateY(26deg) rotateZ(2deg) scale(1.8); }
+      100% { opacity: 1; transform: none; }
     }
     .stage[data-scene="1"] .glow { animation: flare 1.6s ease-out 0.5s both, breathe 6s ease-in-out 2.1s infinite alternate; }
     @keyframes flare { from { transform: translate(-50%, -50%) scale(0.4); opacity: 0; } 40% { opacity: 1.4; } to { transform: translate(-50%, -50%) scale(1); opacity: 1; } }
@@ -307,7 +309,7 @@
       <h2 class="brand">Wander Wisdom</h2>
     </div>
     <div class="cap final c6">
-      <p class="price">€17</p>
+      <p class="price">€15</p>
       <p class="facts">A5 softcover, 88 pages<br>For the gap year, the semester abroad or the next big trip<br>Shipping: Germany €2, Europe €5</p>
       <a class="order" href="https://www.instagram.com/anna_.mst/" target="_blank" rel="noopener">Order now on Instagram @anna_.mst</a>
     </div>
@@ -385,14 +387,14 @@
       timers.forEach(clearTimeout); timers = [];
       stage.className = "stage"; stage.dataset.scene = "0";
       void stage.offsetWidth;
-      at(200, () => scene(1));                                   // the book zooms in, "Looking for a meaningful gift?"
+      at(200, () => { stage.classList.add("go"); scene(1); });                                   // the book zooms in, "Looking for a meaningful gift?"
       at(3600, () => scene(2));                                  // the book turns: what it is
       at(4300, () => stage.classList.add("untie"));              // the bow unties, the ribbon unfolds
       at(7200, () => { scene(3); stage.classList.remove("s1", "s2"); }); // the book opens on the map
       at(8200, () => stage.classList.add("pins"));               // the people appear
       at(10600, () => scene(4));                                  // what's inside
       at(14000, () => scene(5));                                  // moments you collect
-      at(17600, () => { stage.className = "stage"; scene(6); });  // a gift to keep, price
+      at(17600, () => { stage.classList.remove("s1", "s2", "s3", "s4", "s5", "pins", "untie"); scene(6); });  // a gift to keep, price
     }
     document.getElementById("replay").addEventListener("click", play);
     const ready = document.fonts ? document.fonts.ready : Promise.resolve();
