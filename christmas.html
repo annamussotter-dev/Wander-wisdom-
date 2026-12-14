@@ -48,6 +48,7 @@
     }
     .cap.top { top: 9cqh; }
     .cap.bottom { bottom: 9cqh; }
+    .cap.c3b { bottom: 29cqh; }
     .kicker { font-family: "Cormorant Garamond", Georgia, serif; font-style: italic; font-weight: 400; font-size: 6.4cqw; line-height: 1; color: var(--gold); margin: 0 0 2cqw; }
     .big { font-family: "Cormorant Garamond", Georgia, serif; font-weight: 500; font-size: 11cqw; line-height: 1.02; margin: 0; letter-spacing: -0.005em; }
     .mid { font-family: "Cormorant Garamond", Georgia, serif; font-weight: 500; font-size: 8.8cqw; line-height: 1.05; margin: 0; }
@@ -65,7 +66,7 @@
       margin: calc(46cqw * -0.7) 0 0 -23cqw;
       transform-style: preserve-3d;
       transition: transform 1.4s cubic-bezier(.6,.05,.25,1);
-      transform: translateY(9cqh) rotateX(14deg) rotateY(-38deg) rotateZ(-4deg) scale(0.86);
+      transform: translateY(1cqh) rotateX(14deg) rotateY(-38deg) rotateZ(-4deg) scale(0.82);
     }
     /* opening: the book zooms in from far away with a turn, overshoots a little and settles */
     /* the zoom runs on the inner book and ends at "no change", so the outer turns stay smooth */
@@ -82,8 +83,8 @@
     @keyframes flare { from { transform: translate(-50%, -50%) scale(0.4); opacity: 0; } 40% { opacity: 1.4; } to { transform: translate(-50%, -50%) scale(1); opacity: 1; } }
     .stage[data-scene="1"] .c1 { transition-delay: 1.3s, 1.3s, 1.3s; }
     @keyframes float { to { translate: 0 -1.6cqh; } }
-    .stage.s2 .book-wrap { animation: none; transform: translateY(10cqh) rotateX(4deg) rotateY(0deg) rotateZ(0deg) scale(0.9); }
-    .stage.s3 .book-wrap { transform: translateX(21.2cqw) translateY(2cqh) rotateX(6deg) scale(0.92); }
+    .stage.s2 .book-wrap { animation: none; transform: translateY(2cqh) rotateX(4deg) rotateY(0deg) rotateZ(0deg) scale(0.84); }
+    .stage.s3 .book-wrap { transform: translateX(19.5cqw) translateY(-6cqh) rotateX(6deg) scale(0.85); }
     .stage.s4 .book-wrap { transform: translateX(11.5cqw) translateY(-22cqh) rotateX(4deg) scale(0.5); }
     .stage.s5 .book-wrap { transform: translateX(9.2cqw) translateY(-26cqh) rotateX(4deg) scale(0.4); opacity: 0; transition: transform 1.2s ease, opacity 0.6s ease; }
     .stage.s6 .book-wrap { transform: translateY(-6cqh) rotateX(10deg) rotateY(-24deg) scale(0.78); opacity: 1; }
@@ -164,7 +165,7 @@
       display: grid; grid-template-columns: repeat(3, 1fr); gap: 3cqw 3cqw;
     }
     .item { text-align: center; opacity: 0; transform: translateY(4cqw) scale(0.94); transition: opacity 0.4s ease, transform 0.6s cubic-bezier(.3,1.4,.5,1); }
-    .stage[data-scene="4"] .item { opacity: 1; transform: none; transition-delay: calc(var(--k) * 0.25s); }
+    .stage[data-scene="4"] .item { opacity: 1; transform: none; transition-delay: calc(0.45s + var(--k) * 0.25s); }
     .item img { width: 100%; aspect-ratio: 650 / 910; object-fit: cover; display: block; background: #fff; border-radius: 0.6cqw; box-shadow: 0 2cqw 4cqw -1.5cqw rgba(0,0,0,0.55); }
     .note {
       aspect-ratio: 650 / 910; display: grid; place-items: center; border-radius: 0.6cqw;
@@ -210,6 +211,24 @@
       from { transform: translate(0, 3cqh) rotate(var(--r)) scale(0.96); }
       to   { transform: translate(var(--dx), var(--dy)) rotate(var(--r)) scale(1); }
     }
+
+    /* ---------- conveyor belt of real moments ---------- */
+    .belt {
+      position: absolute; left: 0; right: 0; bottom: 3.5cqh; height: 23cqh; z-index: 2; pointer-events: none;
+      opacity: 0; transition: opacity 0.45s ease;
+      -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 16%, #000 84%, transparent 100%);
+              mask-image: linear-gradient(90deg, transparent 0, #000 16%, #000 84%, transparent 100%);
+    }
+    .stage[data-scene="0"] .belt, .stage[data-scene="1"] .belt, .stage[data-scene="2"] .belt, .stage[data-scene="3"] .belt { opacity: 1; transition-duration: 1s; }
+    .track { display: flex; align-items: center; gap: 4.5cqw; width: max-content; height: 100%; padding-left: 4.5cqw; animation: belt 17s linear infinite; }
+    @keyframes belt { to { transform: translateX(-50%); } }
+    .pol {
+      flex: none; margin: 0; width: 23cqw;
+      background: #fbf8f1; padding: 1.3cqw 1.3cqw 4.6cqw;
+      box-shadow: 0 2.4cqw 4cqw -1.6cqw rgba(0,0,0,0.6);
+      transform: translateY(var(--y)) rotate(var(--r));
+    }
+    .pol img { display: block; width: 100%; aspect-ratio: 4 / 5; object-fit: cover; }
 
     /* ---------- final card ---------- */
     .final { top: auto; bottom: 6cqh; }
@@ -258,6 +277,8 @@
   <main class="stage" id="stage" data-scene="0" aria-label="Wander Wisdom as a Christmas gift">
     <div class="glow" aria-hidden="true"></div>
     <canvas class="snow" id="snow" aria-hidden="true"></canvas>
+    <!-- real moments with the journal, running past like a conveyor belt -->
+    <div class="belt" aria-hidden="true"><div class="track"><figure class="pol" style="--r:-3deg;--y:0cqh"><img src="images/moment-kitchen.webp" alt=""></figure><figure class="pol" style="--r:2deg;--y:1.2cqh"><img src="images/wisdom-entries-water.webp" alt=""></figure><figure class="pol" style="--r:-1.5deg;--y:-0.6cqh"><img src="images/moment-boat-cover.webp" alt=""></figure><figure class="pol" style="--r:3deg;--y:0.8cqh"><img src="images/moment-writing-event.webp" alt=""></figure><figure class="pol" style="--r:-2.5deg;--y:-1cqh"><img src="images/moment-grandpa.webp" alt=""></figure><figure class="pol" style="--r:1.5deg;--y:0.4cqh"><img src="images/wisdom-drawing.webp" alt=""></figure><figure class="pol" style="--r:-2deg;--y:1cqh"><img src="images/moment-harbour.webp" alt=""></figure><figure class="pol" style="--r:2.5deg;--y:-0.8cqh"><img src="images/moment-writing-boat.webp" alt=""></figure><figure class="pol" style="--r:-1deg;--y:0.6cqh"><img src="images/moment-reading-group.webp" alt=""></figure><figure class="pol" style="--r:2deg;--y:-0.4cqh"><img src="images/anna-with-journal.webp" alt=""></figure><figure class="pol" style="--r:-3deg;--y:0cqh"><img src="images/moment-kitchen.webp" alt=""></figure><figure class="pol" style="--r:2deg;--y:1.2cqh"><img src="images/wisdom-entries-water.webp" alt=""></figure><figure class="pol" style="--r:-1.5deg;--y:-0.6cqh"><img src="images/moment-boat-cover.webp" alt=""></figure><figure class="pol" style="--r:3deg;--y:0.8cqh"><img src="images/moment-writing-event.webp" alt=""></figure><figure class="pol" style="--r:-2.5deg;--y:-1cqh"><img src="images/moment-grandpa.webp" alt=""></figure><figure class="pol" style="--r:1.5deg;--y:0.4cqh"><img src="images/wisdom-drawing.webp" alt=""></figure><figure class="pol" style="--r:-2deg;--y:1cqh"><img src="images/moment-harbour.webp" alt=""></figure><figure class="pol" style="--r:2.5deg;--y:-0.8cqh"><img src="images/moment-writing-boat.webp" alt=""></figure><figure class="pol" style="--r:-1deg;--y:0.6cqh"><img src="images/moment-reading-group.webp" alt=""></figure><figure class="pol" style="--r:2deg;--y:-0.4cqh"><img src="images/anna-with-journal.webp" alt=""></figure></div></div>
     <div class="grain" aria-hidden="true"></div>
 
     <!-- 1 -->
