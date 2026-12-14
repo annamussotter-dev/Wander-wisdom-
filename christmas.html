@@ -219,8 +219,8 @@
       -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 16%, #000 84%, transparent 100%);
               mask-image: linear-gradient(90deg, transparent 0, #000 16%, #000 84%, transparent 100%);
     }
-    .stage[data-scene="0"] .belt, .stage[data-scene="1"] .belt, .stage[data-scene="2"] .belt, .stage[data-scene="3"] .belt { opacity: 1; transition-duration: 1s; }
-    .track { display: flex; align-items: center; gap: 4.5cqw; width: max-content; height: 100%; padding-left: 4.5cqw; animation: belt 17s linear infinite; }
+    .stage.belt-on[data-scene="1"] .belt, .stage.belt-on[data-scene="2"] .belt, .stage.belt-on[data-scene="3"] .belt { opacity: 0.55; transition-duration: 1.6s; }
+    .track { display: flex; align-items: center; gap: 4.5cqw; width: max-content; height: 100%; padding-left: 4.5cqw; animation: belt 32s linear infinite; }
     @keyframes belt { to { transform: translateX(-50%); } }
     .pol {
       flex: none; margin: 0; width: 23cqw;
@@ -229,6 +229,7 @@
       transform: translateY(var(--y)) rotate(var(--r));
     }
     .pol img { display: block; width: 100%; aspect-ratio: 4 / 5; object-fit: cover; }
+    .belt { filter: blur(0.45cqw) saturate(0.85); }
 
     /* ---------- final card ---------- */
     .final { top: auto; bottom: 6cqh; }
@@ -409,6 +410,7 @@
       stage.className = "stage"; stage.dataset.scene = "0";
       void stage.offsetWidth;
       at(200, () => { stage.classList.add("go"); scene(1); });                                   // the book zooms in, "Looking for a meaningful gift?"
+      at(2200, () => stage.classList.add("belt-on"));            // the moments drift in quietly
       at(3600, () => scene(2));                                  // the book turns: what it is
       at(4300, () => stage.classList.add("untie"));              // the bow unties, the ribbon unfolds
       at(7200, () => { scene(3); stage.classList.remove("s1", "s2"); }); // the book opens on the map
