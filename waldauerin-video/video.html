@@ -43,9 +43,9 @@
   #s3 .wtitle{left:0;right:0;top:95px;text-align:center;color:#fff;font-size:150px;z-index:2}
   #s3 .strip{left:0;right:0;bottom:0;height:400px;background:url(assets/p2.jpg) center 70%/cover;-webkit-mask-image:linear-gradient(180deg,transparent 0%,#000 45%);mask-image:linear-gradient(180deg,transparent 0%,#000 45%)}
   #s3 .list{left:80px;top:440px;width:940px}
-  .item{display:flex;align-items:center;gap:30px;margin-bottom:44px;color:var(--green);font-size:58px;font-weight:800;opacity:0}
+  .item{display:flex;align-items:center;gap:30px;margin-bottom:52px;color:var(--green);font-size:62px;font-weight:800;opacity:0}
   .item .ic{flex:0 0 88px;height:88px;border-radius:50%;background:var(--green);color:#fff;display:flex;align-items:center;justify-content:center;font-size:56px}
-  #s3 .less{left:80px;top:1180px;width:900px}
+  #s3 .less{left:80px;top:1130px;width:900px}
   #s3 .lesst{color:#6a7a6a;font-size:96px;margin-bottom:18px;opacity:0}
   .xitem{color:#7d887d;font-size:56px;font-weight:800;margin-bottom:20px;position:relative;display:inline-block;opacity:0}
   .xitem .strike{position:absolute;left:-6px;top:52%;height:8px;background:var(--red);width:0}
@@ -90,7 +90,6 @@
     <div class="ph"><div class="bg" style="background-image:url(assets/p6.jpg)"></div></div>
     <div class="ph"><div class="bg" style="background-image:url(assets/p4.jpg);background-position:30% center"></div></div>
     <div class="ph"><div class="bg" style="background-image:url(assets/p2.jpg)"></div></div>
-    <div class="ph"><div class="bg" style="background-image:url(assets/p5.jpg);background-position:45% center"></div></div>
     <div class="shade"></div>
     <div class="abs title goth">Das sind wir.</div>
     <div class="abs cap cond">Fondue-Abende</div>
@@ -105,7 +104,6 @@
     <div class="abs list">
       <div class="item"><span class="ic">✓</span>Dein echtes Talent</div>
       <div class="item"><span class="ic">✓</span>Deine Wünsche &amp; Ziele</div>
-      <div class="item"><span class="ic">✓</span>Deine Lebenssituation</div>
       <div class="item"><span class="ic">✓</span>Was Dir wichtig ist</div>
       <div class="item"><span class="ic">✓</span>Ehrliches Vertrauen</div>
     </div>
@@ -128,7 +126,6 @@
       <div class="btn chip cond">Teilzeit</div>
       <div class="btn chip cond">Minijob</div>
     </div>
-    <div class="abs note">Ausbildung zur Fachkraft im Gastgewerbe<br>oder Fachfrau/-mann Systemgastronomie (m/w/d)</div>
   </div>
 
   <!-- S5: CTA -->
@@ -141,98 +138,87 @@
     <div class="abs t3">Erzähl uns von Dir, Deinen Interessen<br>und Deinen Wünschen.</div>
   </div>
 
-  <div id="flash"></div>
+  
 </div>
 
 <script>
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
 const prog=(t,a,b)=>clamp((t-a)/(b-a));
-const eo=x=>1-Math.pow(1-x,3);                       // ease-out cubic
-const back=x=>{const c=1.70158,c3=c+1;return 1+c3*Math.pow(x-1,3)+c*Math.pow(x-1,2)}; // ease-out back
+const eo=x=>1-Math.pow(1-x,3);
+const eio=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;
 const lerp=(a,b,x)=>a+(b-a)*x;
+const XF=0.7; // sanfte Überblendung zwischen Szenen
+const SC=[['#s1',0,4.0],['#s2',4.0,11.4],['#s3',11.4,18.2],['#s4',18.2,22.2],['#s5',22.2,26.0]];
+const CAPS=['Fondue-Abende','Hütten-Gemütlichkeit','Feste & Events','Biergarten-Sommer'];
 
-const SC=[ ['#s1',0,2.2], ['#s2',2.2,5.0], ['#s3',5.0,8.4], ['#s4',8.4,10.3], ['#s5',10.3,13.0] ];
-const CAPS=['Fondue-Abende','Hütten-Gemütlichkeit','Feste & Events','Biergarten-Sommer','Goldene Stunden an der Waldau'];
-
-function pop(el,t,start,dur=.35,from=.6,y=0){
-  const p=prog(t,start,start+dur);
-  el.style.opacity=clamp(p*2.5);
-  el.style.transform=`translateY(${lerp(y,0,eo(p))}px) scale(${lerp(from,1,back(p))})`;
+// ruhiger Auftritt: einblenden + leicht nach oben, kein Überschwingen
+function soft(el,t,start,dur=.7,y=30,sc=.97){
+  const p=eo(prog(t,start,start+dur));
+  el.style.opacity=p;
+  el.style.transform=`translateY(${lerp(y,0,p)}px) scale(${lerp(sc,1,p)})`;
 }
 
 window.render=function(t){
-  // scene visibility + quick slide-in
-  SC.forEach(([id,a,b])=>{
-    const el=$(id), on=t>=a&&t<b;
-    el.style.opacity=on?1:0;
-    if(on){ const p=eo(prog(t,a,a+.25)); el.style.transform=a===0?'none':`translateY(${lerp(80,0,p)}px) scale(${lerp(1.04,1,p)})`; }
+  SC.forEach(([id,a,b],k)=>{
+    const el=$(id), end=k<SC.length-1?b+XF:b;
+    el.style.opacity=(t>=a&&t<end)?(k===0?1:eio(prog(t,a,a+XF))):0;
   });
-  // flash on cuts
-  const cuts=[2.2,5.0,8.4,10.3]; let f=0;
-  cuts.forEach(c=>{ if(t>=c&&t<c+.12) f=lerp(.55,0,(t-c)/.12); });
-  $('#flash').style.opacity=f;
 
-  // S1
-  if(t<2.2){
-    $('#s1 .bg').style.transform=`scale(${lerp(1.22,1.06,eo(prog(t,0,2.2)))})`;
-    pop($('#s1 .tag'),t,0.0,.3,.8,20);
-    pop($('#s1 .l1'),t,0.08,.35,.85,40);
-    pop($('#s1 .l2'),t,0.45,.4,1.9,0);
-    $('#s1 .ul').style.width=lerp(0,560,eo(prog(t,0.9,1.3)))+'px';
-    // little punch at 1.6
-    const pp=prog(t,1.55,1.75); const s=1+Math.sin(pp*Math.PI)*.06;
-    if(t>1.0) $('#s1 .l2').style.transform=`scale(${s})`;
+  // S1 – Hook
+  if(t<4.0+XF){
+    $('#s1 .bg').style.transform=`scale(${lerp(1.12,1.04,eio(prog(t,0,4.7)))})`;
+    soft($('#s1 .tag'),t,0.1,.6,20);
+    soft($('#s1 .l1'),t,0.4,.7,30);
+    soft($('#s1 .l2'),t,1.1,.8,40,.9);
+    $('#s1 .ul').style.width=lerp(0,560,eio(prog(t,1.8,2.6)))+'px';
   }
-  // S2
-  if(t>=2.2&&t<5.0){
-    const lt=t-2.2, n=5, seg=2.8/n, i=Math.min(n-1,Math.floor(lt/seg));
+  // S2 – Das sind wir: 4 Bilder, ruhige Überblendung, nur leichter Zoom
+  if(t>=4.0&&t<11.4+XF){
+    const lt=t-4.0, n=4, seg=7.4/n, fade=.6;
     $$('#s2 .ph').forEach((ph,k)=>{
-      ph.style.opacity=k===i?1:0;
-      const p=prog(lt,k*seg,(k+1)*seg);
-      ph.querySelector('.bg').style.transform=`scale(${lerp(1.15,1.03,eo(p))}) translateX(${(k%2?-1:1)*lerp(20,0,p)}px)`;
+      const a=k*seg, vis=k===0?1:eio(prog(lt,a,a+fade));
+      ph.style.opacity=lt>=a?vis:0;
+      ph.querySelector('.bg').style.transform=`scale(${lerp(1.08,1.02,prog(lt,a,a+seg+fade))})`;
     });
+    const i=Math.min(n-1,Math.floor(lt/seg));
     const cap=$('#s2 .cap'); cap.textContent=CAPS[i];
-    const cp=prog(lt,i*seg,i*seg+.2); cap.style.opacity=cp; cap.style.transform=`translateX(${lerp(-60,0,eo(cp))}px)`;
-    pop($('#s2 .title'),lt,0.05,.4,.7,0);
-    pop($('#s2 .logo-card'),lt,0.3,.4,.7,30);
+    const ci=prog(lt,i*seg+.25,i*seg+.75), co=i<n-1?prog(lt,(i+1)*seg-.35,(i+1)*seg):0;
+    cap.style.opacity=eo(ci)*(1-co); cap.style.transform=`translateY(${lerp(20,0,eo(ci))}px)`;
+    soft($('#s2 .title'),lt,0.3,.8,30);
+    soft($('#s2 .logo-card'),lt,0.9,.8,30);
   }
-  // S3
-  if(t>=5.0&&t<8.4){
-    const lt=t-5.0;
-    pop($('#s3 .wtitle'),lt,0.02,.35,.8,0);
+  // S3 – Was für uns zählt
+  if(t>=11.4&&t<18.2+XF){
+    const lt=t-11.4;
+    soft($('#s3 .wtitle'),lt,0.3,.7,20);
     $$('#s3 .item').forEach((el,k)=>{
-      const p=prog(lt,.25+k*.24,.25+k*.24+.3);
-      el.style.opacity=clamp(p*2);
-      el.style.transform=`translateX(${lerp(-120,0,eo(p))}px)`;
-      el.querySelector('.ic').style.transform=`scale(${lerp(0,1,back(p))})`;
+      const p=eo(prog(lt,.9+k*.6,.9+k*.6+.6));
+      el.style.opacity=p; el.style.transform=`translateX(${lerp(-40,0,p)}px)`;
     });
-    pop($('#s3 .lesst'),lt,1.75,.3,.9,20);
+    soft($('#s3 .lesst'),lt,3.7,.6,20);
     $$('#s3 .xitem').forEach((el,k)=>{
-      const p=prog(lt,1.95+k*.2,2.2+k*.2); el.style.opacity=clamp(p*2);
-      el.querySelector('.strike').style.width=(lerp(0,104,eo(prog(lt,2.3+k*.25,2.6+k*.25))))+'%';
+      soft(el,lt,4.2+k*.45,.6,15,1);
+      el.querySelector('.strike').style.width=lerp(0,104,eio(prog(lt,4.9+k*.45,5.4+k*.45)))+'%';
     });
   }
-  // S4
-  if(t>=8.4&&t<10.3){
-    const lt=t-8.4;
-    $('#s4 .bg').style.transform=`scale(${lerp(1.12,1.02,eo(prog(lt,0,1.9)))})`;
-    pop($('#s4 .t1'),lt,0.02,.35,.8,0);
-    pop($('#s4 .t2'),lt,0.2,.3,.9,10);
-    $$('#s4 .chip').forEach((el,k)=>pop(el,lt,.35+k*.16,.32,.5,0));
-    pop($('#s4 .note'),lt,1.1,.3,.95,15);
+  // S4 – Jobs
+  if(t>=18.2&&t<22.2+XF){
+    const lt=t-18.2;
+    $('#s4 .bg').style.transform=`scale(${lerp(1.06,1.02,prog(lt,0,4.7))})`;
+    soft($('#s4 .t1'),lt,0.3,.7,20);
+    soft($('#s4 .t2'),lt,0.7,.6,15);
+    $$('#s4 .chip').forEach((el,k)=>soft(el,lt,1.1+k*.35,.6,25,.95));
   }
-  // S5
-  if(t>=10.3){
-    const lt=t-10.3;
-    const lc=$('#s5 .logo-card'), lp=prog(lt,0.0,.4);
-    lc.style.opacity=clamp(lp*2.5); lc.style.transform=`translateX(-50%) scale(${lerp(.6,1,back(lp))})`;
-    pop($('#s5 .t1'),lt,0.2,.4,.8,30);
-    pop($('#s5 .t2'),lt,0.55,.3,.95,15);
-    pop($('#s5 .btn'),lt,0.75,.35,.6,0);
-    // gentle pulse on the button
-    if(lt>1.2){ const s=1+Math.sin((lt-1.2)*5)*.025; $('#s5 .btn').style.transform=`scale(${s})`; }
-    pop($('#s5 .t3'),lt,1.0,.3,.95,15);
+  // S5 – CTA
+  if(t>=22.2){
+    const lt=t-22.2;
+    const lc=$('#s5 .logo-card'), lp=eo(prog(lt,0.3,1.1));
+    lc.style.opacity=lp; lc.style.transform=`translateX(-50%) translateY(${lerp(25,0,lp)}px)`;
+    soft($('#s5 .t1'),lt,0.7,.8,25);
+    soft($('#s5 .t2'),lt,1.3,.6,15);
+    soft($('#s5 .btn'),lt,1.6,.7,20,.95);
+    soft($('#s5 .t3'),lt,2.1,.6,15);
   }
 };
 window.render(0);
