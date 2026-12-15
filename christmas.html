@@ -247,7 +247,7 @@
       opacity: 1; transform: translate(calc(-50% + var(--x)), calc(-50% + var(--y))) rotate(var(--r)) scale(1);
       transition: transform 0.22s cubic-bezier(.2,.9,.3,1), opacity 0.08s linear;
     }
-    .dump.out { transition: transform 0.7s cubic-bezier(.5,0,.7,.4), opacity 0.6s ease; transform: translateY(12cqh) scale(0.85); opacity: 0; }
+    .dump.out { transition: transform 0.55s cubic-bezier(.5,0,.7,.4), opacity 0.5s ease; transform: translateY(12cqh) scale(0.85); opacity: 0; }
 
     /* ---------- final card ---------- */
     .final { top: auto; bottom: 6cqh; }
@@ -431,14 +431,14 @@
       timers.forEach(clearTimeout); timers = [];
       OFFSET = 0;
       if (DUMP) {
-        // fast at first, then slower: each photo lands on the pile
+        // a quick, even rhythm: each photo lands on the pile
         const pics = [...document.querySelectorAll(".dp")];
         const dump = document.querySelector(".dump");
         dump.classList.remove("out"); pics.forEach((d) => d.classList.remove("in"));
-        const times = [100, 260, 420, 580, 740, 930, 1150, 1420, 1750, 2150];
+        const times = [100, 330, 560, 790, 1020, 1250, 1480, 1710, 1940, 2170];
         pics.forEach((d, k) => at(times[k], () => d.classList.add("in")));
-        at(2950, () => dump.classList.add("out"));
-        OFFSET = 3300;
+        at(2450, () => dump.classList.add("out"));
+        OFFSET = 2800; // the book starts zooming in at 3 s
       }
       stage.className = "stage"; stage.dataset.scene = "0";
       void stage.offsetWidth;
