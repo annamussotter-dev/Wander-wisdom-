@@ -83,6 +83,11 @@
     @keyframes flare { from { transform: translate(-50%, -50%) scale(0.4); opacity: 0; } 40% { opacity: 1.4; } to { transform: translate(-50%, -50%) scale(1); opacity: 1; } }
     .stage[data-scene="1"] .c1 { transition-delay: 1.3s, 1.3s, 1.3s; }
     .short-mode .stage[data-scene="1"] .c1 { transition-delay: 0.7s, 0.7s, 0.7s; }
+    /* 15-second cut: fewer words, straight from the map into what's inside */
+    .short-mode .c3b { display: none; }
+    .short-mode .item p span { display: none; }
+    .short-mode .item p { font-size: 3.8cqw; }
+    .short-mode .stage[data-scene="4"] .item { transition-delay: calc(0.3s + var(--k) * 0.15s); }
     @keyframes float { to { translate: 0 -1.6cqh; } }
     .stage.s2 .book-wrap { animation: none; transform: translateY(2cqh) rotateX(4deg) rotateY(0deg) rotateZ(0deg) scale(0.84); }
     .stage.s3 .book-wrap { transform: translateX(19.5cqw) translateY(-6cqh) rotateX(6deg) scale(0.85); }
@@ -446,7 +451,7 @@
       void stage.offsetWidth;
       // scene times in ms; the 15-second cut skips the photo scene (the photos are already in the dump)
       const T = SHORT
-        ? { s1: 200, belt: null, s2: 2800, untie: 3000, s3: 5300, pins: 5900, s4: 7700, s5: null, s6: 9900 }
+        ? { s1: 200, belt: null, s2: 3000, untie: 3200, s3: 5600, pins: 6000, s4: 7700, s5: null, s6: 10500 }
         : { s1: 200, belt: 2200, s2: 3600, untie: 4300, s3: 7200, pins: 8200, s4: 10600, s5: 14000, s6: 17600 };
       at(T.s1, () => { stage.classList.add("go"); scene(1); });       // the book zooms in, "Looking for a meaningful gift?"
       if (T.belt !== null) at(T.belt, () => stage.classList.add("belt-on")); // the moments drift in quietly
