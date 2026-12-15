@@ -82,6 +82,7 @@
     .stage[data-scene="1"] .glow { animation: flare 1.6s ease-out 0.5s both, breathe 6s ease-in-out 2.1s infinite alternate; }
     @keyframes flare { from { transform: translate(-50%, -50%) scale(0.4); opacity: 0; } 40% { opacity: 1.4; } to { transform: translate(-50%, -50%) scale(1); opacity: 1; } }
     .stage[data-scene="1"] .c1 { transition-delay: 1.3s, 1.3s, 1.3s; }
+    .short-mode .stage[data-scene="1"] .c1 { transition-delay: 0.7s, 0.7s, 0.7s; }
     @keyframes float { to { translate: 0 -1.6cqh; } }
     .stage.s2 .book-wrap { animation: none; transform: translateY(2cqh) rotateX(4deg) rotateY(0deg) rotateZ(0deg) scale(0.84); }
     .stage.s3 .book-wrap { transform: translateX(19.5cqw) translateY(-6cqh) rotateX(6deg) scale(0.85); }
@@ -399,7 +400,8 @@
     const params = new URLSearchParams(location.search);
     if (params.has("video")) document.body.classList.add("video-mode");
     const SLOW = Math.max(1, +params.get("slow") || 1); // only for recording the video frame by frame
-    const DUMP = params.has("dump"); if (DUMP) document.body.classList.add("dump-mode");
+    const SHORT = params.has("short"); if (SHORT) document.body.classList.add("short-mode");
+    const DUMP = params.has("dump") || SHORT; if (DUMP) document.body.classList.add("dump-mode");
     let OFFSET = 0; // the main story starts later when the photo dump plays first
 
     /* ---------- falling snow ---------- */
@@ -435,22 +437,26 @@
         const pics = [...document.querySelectorAll(".dp")];
         const dump = document.querySelector(".dump");
         dump.classList.remove("out"); pics.forEach((d) => d.classList.remove("in"));
-        const times = [100, 330, 560, 790, 1020, 1250, 1480, 1710, 1940, 2170];
-        pics.forEach((d, k) => at(times[k], () => d.classList.add("in")));
-        at(2450, () => dump.classList.add("out"));
-        OFFSET = 2800; // the book starts zooming in at 3 s
+        const step = SHORT ? 180 : 230;
+        pics.forEach((d, k) => at(100 + k * step, () => d.classList.add("in")));
+        at(SHORT ? 1950 : 2450, () => dump.classList.add("out"));
+        OFFSET = SHORT ? 2300 : 2800; // the book starts zooming in at 2.5 s (short) or 3 s
       }
       stage.className = "stage"; stage.dataset.scene = "0";
       void stage.offsetWidth;
-      at(200, () => { stage.classList.add("go"); scene(1); });                                   // the book zooms in, "Looking for a meaningful gift?"
-      at(2200, () => stage.classList.add("belt-on"));            // the moments drift in quietly
-      at(3600, () => scene(2));                                  // the book turns: what it is
-      at(4300, () => stage.classList.add("untie"));              // the bow unties, the ribbon unfolds
-      at(7200, () => { scene(3); stage.classList.remove("s1", "s2"); }); // the book opens on the map
-      at(8200, () => stage.classList.add("pins"));               // the people appear
-      at(10600, () => scene(4));                                  // what's inside
-      at(14000, () => scene(5));                                  // moments you collect
-      at(17600, () => { stage.classList.remove("s1", "s2", "s3", "s4", "s5", "pins", "untie"); scene(6); });  // a gift to keep, price
+      // scene times in ms; the 15-second cut skips the photo scene (the photos are already in the dump)
+      const T = SHORT
+        ? { s1: 200, belt: null, s2: 2800, untie: 3000, s3: 5300, pins: 5900, s4: 7700, s5: null, s6: 9900 }
+        : { s1: 200, belt: 2200, s2: 3600, untie: 4300, s3: 7200, pins: 8200, s4: 10600, s5: 14000, s6: 17600 };
+      at(T.s1, () => { stage.classList.add("go"); scene(1); });       // the book zooms in, "Looking for a meaningful gift?"
+      if (T.belt !== null) at(T.belt, () => stage.classList.add("belt-on")); // the moments drift in quietly
+      at(T.s2, () => scene(2));                                        // the book turns: what it is
+      at(T.untie, () => stage.classList.add("untie"));                 // the bow unties, the ribbon unfolds
+      at(T.s3, () => { scene(3); stage.classList.remove("s1", "s2"); }); // the book opens on the map
+      at(T.pins, () => stage.classList.add("pins"));                   // the people appear
+      at(T.s4, () => scene(4));                                        // what's inside
+      if (T.s5 !== null) at(T.s5, () => scene(5));                     // moments you collect
+      at(T.s6, () => { stage.classList.remove("s1", "s2", "s3", "s4", "s5", "pins", "untie"); scene(6); }); // a gift to keep, price
     }
     document.getElementById("replay").addEventListener("click", play);
     const ready = document.fonts ? document.fonts.ready : Promise.resolve();
