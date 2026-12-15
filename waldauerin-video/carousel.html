@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Grenze+Gotisch:wght@600;800&family=Cuprum:wght@600;700&family=Nunito+Sans:wght@400;600;700&display=block" rel="stylesheet">
+<style>
+  :root{ --green:#0b3a0d; --cream:#f4f2ec; --gold:#d9a640; --ink:#1d2a1d; }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:#222;font-family:'Nunito Sans',sans-serif}
+  .slide{position:relative;width:1080px;height:1350px;overflow:hidden;margin-bottom:40px}
+  .goth{font-family:'Grenze Gotisch',serif;font-weight:800}
+  .caps{font-family:'Cuprum',sans-serif;font-weight:600;text-transform:uppercase;letter-spacing:6px}
+  .abs{position:absolute}
+  .photo{position:absolute;background-size:cover;background-position:center}
+  .rule{height:3px;background:var(--gold)}
+  .num{font-size:24px;letter-spacing:5px}
+  .frame{position:absolute;inset:36px;border:1.5px solid rgba(217,166,64,.75);pointer-events:none}
+  .logo-card{background:#fff;padding:16px 26px}
+  .logo-card img{display:block}
+
+  /* 1 · Cover */
+  #c1 .photo{inset:0;background-image:url(assets/p5.jpg);background-position:42% center}
+  #c1 .shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(6,32,8,0) 20%,rgba(6,32,8,.6) 45%,rgba(6,32,8,.94) 100%)}
+  #c1 .kick{left:96px;top:640px;color:var(--gold);font-size:30px}
+  #c1 .h1{left:90px;top:690px;color:#fff;font-size:190px;line-height:1}
+  #c1 .rule{left:96px;top:1095px;width:180px}
+  #c1 .sub{left:96px;top:1118px;color:#fff;font-size:44px;font-weight:600}
+  #c1 .logo-card{right:96px;top:96px}
+  #c1 .logo-card img{width:230px}
+  #c1 .num{right:96px;bottom:96px;color:rgba(255,255,255,.8)}
+
+  /* 2 · Das sind wir */
+  #c2{background:var(--cream)}
+  #c2 .grid{position:absolute;left:36px;right:36px;top:36px;height:800px;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:12px}
+  #c2 .grid div{background-size:cover;background-position:center}
+  #c2 .h1{left:96px;top:880px;color:var(--green);font-size:120px;line-height:1}
+  #c2 .rule{left:100px;top:1020px;width:120px}
+  #c2 .list{left:100px;right:96px;top:1050px;color:var(--ink);font-size:36px;line-height:1.65;font-weight:600}
+  #c2 .list span{color:var(--gold);padding:0 14px}
+  #c2 .num{right:96px;bottom:70px;color:#8a8f85}
+
+  /* 3 · Was wir Dir geben */
+  #c3{background:var(--green)}
+  #c3 .kick{left:0;right:0;top:170px;text-align:center;color:var(--gold);font-size:28px}
+  #c3 .h1{left:0;right:0;top:220px;text-align:center;color:#fff;font-size:128px;line-height:1}
+  #c3 .rule{left:480px;width:120px;top:380px}
+  #c3 .list{left:0;right:0;top:450px;text-align:center;color:#fff}
+  #c3 .list div{font-size:50px;font-weight:600;padding:26px 0;border-bottom:1px solid rgba(217,166,64,.35);margin:0 220px}
+  #c3 .list div:last-child{border-bottom:0}
+  #c3 .quote{left:0;right:0;top:1030px;text-align:center;color:var(--gold);font-size:72px;line-height:1.1}
+  #c3 .num{right:96px;bottom:70px;color:rgba(255,255,255,.6)}
+
+  /* 4 · Bewirb Dich */
+  #c4{background:var(--cream)}
+  #c4 .photo{left:0;right:0;top:0;height:560px;background-image:url(assets/p7.jpg);background-position:center 80%}
+  #c4 .h1{left:0;right:0;top:620px;text-align:center;color:var(--green);font-size:150px;line-height:1}
+  #c4 .rule{left:480px;width:120px;top:785px}
+  #c4 .jobs{left:0;right:0;top:820px;text-align:center;color:var(--green);font-size:34px}
+  #c4 .jobs span{color:var(--gold);padding:0 12px}
+  #c4 .mail{left:150px;right:150px;top:905px;text-align:center;border:3px solid var(--green);color:var(--green);font-size:40px;padding:20px 0;letter-spacing:3px}
+  #c4 .note{left:0;right:0;top:1020px;text-align:center;color:var(--ink);font-size:32px;line-height:1.5;font-weight:400}
+  #c4 .logo{left:0;right:0;top:1140px;display:flex;justify-content:center}
+  #c4 .logo img{width:250px;display:block}
+  #c4 .num{right:96px;bottom:70px;color:#8a8f85}
+</style>
+</head>
+<body>
+
+<!-- 1 · Cover -->
+<section class="slide" id="c1">
+  <div class="photo"></div><div class="shade"></div>
+  <div class="frame"></div>
+  <div class="abs logo-card"><img src="assets/logo.png" alt=""></div>
+  <div class="abs kick caps">Die Waldauerin · Stuttgart</div>
+  <div class="abs h1 goth">Wir suchen<br>Dich.</div>
+  <div class="abs rule"></div>
+  <div class="abs sub">für 2027</div>
+  <div class="abs num caps">01 / 04</div>
+</section>
+
+<!-- 2 · Das sind wir -->
+<section class="slide" id="c2">
+  <div class="grid">
+    <div style="background-image:url(assets/p6.jpg)"></div>
+    <div style="background-image:url(assets/p9.jpg);background-position:35% center"></div>
+    <div style="background-image:url(assets/p4.jpg);background-position:30% center"></div>
+    <div style="background-image:url(assets/p8.jpg)"></div>
+  </div>
+  <div class="abs h1 goth">Das sind wir.</div>
+  <div class="abs rule"></div>
+  <div class="abs list">Hüttengefühl<span>·</span>Urlaubsmomente<br>Biergarten im Sommer<span>·</span>Events &amp; Feste<br>Feine Weine</div>
+  <div class="abs num caps">02 / 04</div>
+</section>
+
+<!-- 3 · Was wir Dir geben -->
+<section class="slide" id="c3">
+  <div class="frame"></div>
+  <div class="abs kick caps">Deine Gastro-Familie</div>
+  <div class="abs h1 goth">Was wir Dir geben</div>
+  <div class="abs rule"></div>
+  <div class="abs list">
+    <div>Neues Wissen</div>
+    <div>Tolle Leute &amp; Kontakte</div>
+    <div>Echte Gastro-Erfahrung</div>
+    <div>Ein Team, das hält</div>
+  </div>
+  <div class="abs quote goth">Für Menschen mit<br>Herz &amp; Haltung.</div>
+  <div class="abs num caps">03 / 04</div>
+</section>
+
+<!-- 4 · Bewirb Dich -->
+<section class="slide" id="c4">
+  <div class="photo"></div>
+  <div class="abs h1 goth">Bewirb Dich.</div>
+  <div class="abs rule"></div>
+  <div class="abs jobs caps">Ausbildung<span>·</span>Vollzeit<span>·</span>Teilzeit<span>·</span>Minijob</div>
+  <div class="abs mail caps">bewerbung@tobis-food.de</div>
+  <div class="abs note">Per Mail oder Video – erzähl uns von Dir,<br>Deinen Interessen und Deinen Wünschen.</div>
+  <div class="abs logo"><img src="assets/logo.png" alt=""></div>
+  <div class="abs num caps">04 / 04</div>
+</section>
+
+</body>
+</html>
