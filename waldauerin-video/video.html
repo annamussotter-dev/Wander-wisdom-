@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Grenze+Gotisch:wght@600;800&family=Cuprum:wght@600;700&family=Nunito+Sans:wght@600;800&display=block" rel="stylesheet">
+<style>
+  :root{
+    --green:#0b3a0d; --green2:#14501a; --cream:#f3f4f0; --white:#fff;
+    --gold:#f4b740; --red:#c8102e;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{width:1080px;height:1920px;overflow:hidden;background:#000}
+  #stage{position:relative;width:1080px;height:1920px;overflow:hidden;font-family:'Nunito Sans',sans-serif}
+  .scene{position:absolute;inset:0;opacity:0;overflow:hidden}
+  .bg{position:absolute;inset:-4%;background-size:cover;background-position:center;will-change:transform}
+  .goth{font-family:'Grenze Gotisch',serif;font-weight:800;letter-spacing:.5px}
+  .cond{font-family:'Cuprum',sans-serif;font-weight:700;text-transform:uppercase;letter-spacing:2px}
+  .abs{position:absolute}
+  .logo-card{background:#fff;border-radius:6px;padding:22px 34px;box-shadow:0 18px 50px rgba(0,0,0,.35)}
+  .logo-card img{display:block}
+  .btn{background:#fff;color:var(--green);border:6px solid var(--green);outline:4px solid #fff;padding:18px 34px;text-align:center}
+
+  /* S1 hook */
+  #s1 .bg{background-position:center bottom}
+  #s1 .shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(5,30,6,.92) 0%,rgba(5,30,6,.7) 40%,rgba(5,30,6,0) 62%,rgba(0,0,0,.1) 100%)}
+  #s1 .tag{left:80px;top:250px;background:var(--gold);color:var(--green);font-size:46px;padding:10px 22px}
+  #s1 .l1{left:76px;top:330px;color:#fff;font-size:150px;line-height:1}
+  #s1 .l2{left:70px;top:460px;color:#fff;font-size:300px;line-height:.95;transform-origin:15% 70%;text-shadow:0 10px 40px rgba(0,0,0,.45)}
+  #s1 .ul{left:84px;top:755px;height:16px;background:var(--gold);width:0}
+
+  /* S2 das sind wir */
+  #s2 .ph{position:absolute;inset:0;opacity:0}
+  #s2 .shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(5,30,6,.75) 0%,rgba(5,30,6,0) 28%,rgba(5,30,6,0) 60%,rgba(5,30,6,.8) 100%)}
+  #s2 .title{left:0;right:0;top:250px;text-align:center;color:#fff;font-size:170px;text-shadow:0 8px 30px rgba(0,0,0,.5)}
+  #s2 .cap{left:80px;top:1340px;background:var(--green);color:#fff;font-size:58px;padding:14px 30px;border-left:12px solid var(--gold)}
+  #s2 .logo-card{left:80px;top:1480px}
+  #s2 .logo-card img{width:300px}
+
+  /* S3 was zählt */
+  #s3{background:var(--cream)}
+  #s3 .wood{left:0;right:0;top:0;height:330px;background:url(assets/wood.jpg) center/cover}
+  #s3 .wood::after{content:"";position:absolute;inset:0;background:rgba(0,0,0,.35)}
+  #s3 .wtitle{left:0;right:0;top:95px;text-align:center;color:#fff;font-size:150px;z-index:2}
+  #s3 .strip{left:0;right:0;bottom:0;height:400px;background:url(assets/p2.jpg) center 70%/cover;-webkit-mask-image:linear-gradient(180deg,transparent 0%,#000 45%);mask-image:linear-gradient(180deg,transparent 0%,#000 45%)}
+  #s3 .list{left:80px;top:440px;width:940px}
+  .item{display:flex;align-items:center;gap:30px;margin-bottom:44px;color:var(--green);font-size:58px;font-weight:800;opacity:0}
+  .item .ic{flex:0 0 88px;height:88px;border-radius:50%;background:var(--green);color:#fff;display:flex;align-items:center;justify-content:center;font-size:56px}
+  #s3 .less{left:80px;top:1180px;width:900px}
+  #s3 .lesst{color:#6a7a6a;font-size:96px;margin-bottom:18px;opacity:0}
+  .xitem{color:#7d887d;font-size:56px;font-weight:800;margin-bottom:20px;position:relative;display:inline-block;opacity:0}
+  .xitem .strike{position:absolute;left:-6px;top:52%;height:8px;background:var(--red);width:0}
+
+  /* S4 jobs */
+  #s4 .shade{position:absolute;inset:0;background:rgba(8,40,10,.72)}
+  #s4 .t1{left:0;right:0;top:330px;text-align:center;color:#fff;font-size:150px;line-height:1}
+  #s4 .t2{left:0;right:0;top:500px;text-align:center;color:var(--gold);font-size:52px}
+  #s4 .chips{left:90px;right:90px;top:660px;display:grid;grid-template-columns:1fr;gap:34px}
+  .chip{font-size:86px;padding:22px 0;opacity:0}
+  #s4 .note{left:90px;right:90px;top:1430px;color:#fff;font-size:44px;text-align:center;line-height:1.35;opacity:0}
+
+  /* S5 cta */
+  #s5{background:var(--green)}
+  #s5 .wood{left:0;right:0;bottom:0;height:300px;background:url(assets/wood.jpg) center/cover}
+  #s5 .wood::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,var(--green) 0%,rgba(11,58,13,.25) 60%)}
+  #s5 .logo-card{left:50%;top:230px;transform:translateX(-50%)}
+  #s5 .logo-card img{width:520px}
+  #s5 .t1{left:0;right:0;top:680px;text-align:center;color:#fff;font-size:118px;line-height:1.02}
+  #s5 .t2{left:0;right:0;top:960px;text-align:center;color:var(--gold);font-size:54px;font-weight:800}
+  #s5 .btn{left:70px;right:70px;top:1090px;font-size:60px}
+  #s5 .t3{left:0;right:0;top:1290px;text-align:center;color:#fff;font-size:44px;line-height:1.4;opacity:.95}
+  #flash{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none}
+</style>
+</head>
+<body>
+<div id="stage">
+
+  <!-- S1: Hook -->
+  <div class="scene" id="s1">
+    <div class="bg" style="background-image:url(assets/p7.jpg)"></div>
+    <div class="shade"></div>
+    <div class="abs tag cond">Gastro-Job in Stuttgart?</div>
+    <div class="abs l1 goth">Wir suchen</div>
+    <div class="abs l2 goth">Dich.</div>
+    <div class="abs ul"></div>
+  </div>
+
+  <!-- S2: Das sind wir -->
+  <div class="scene" id="s2">
+    <div class="ph"><div class="bg" style="background-image:url(assets/p3.jpg)"></div></div>
+    <div class="ph"><div class="bg" style="background-image:url(assets/p6.jpg)"></div></div>
+    <div class="ph"><div class="bg" style="background-image:url(assets/p4.jpg);background-position:30% center"></div></div>
+    <div class="ph"><div class="bg" style="background-image:url(assets/p2.jpg)"></div></div>
+    <div class="ph"><div class="bg" style="background-image:url(assets/p5.jpg);background-position:45% center"></div></div>
+    <div class="shade"></div>
+    <div class="abs title goth">Das sind wir.</div>
+    <div class="abs cap cond">Fondue-Abende</div>
+    <div class="abs logo-card"><img src="assets/logo.png" alt=""></div>
+  </div>
+
+  <!-- S3: Was zählt -->
+  <div class="scene" id="s3">
+    <div class="abs wood"></div>
+    <div class="abs wtitle goth">Was für uns zählt</div>
+    <div class="abs strip"></div>
+    <div class="abs list">
+      <div class="item"><span class="ic">✓</span>Dein echtes Talent</div>
+      <div class="item"><span class="ic">✓</span>Deine Wünsche &amp; Ziele</div>
+      <div class="item"><span class="ic">✓</span>Deine Lebenssituation</div>
+      <div class="item"><span class="ic">✓</span>Was Dir wichtig ist</div>
+      <div class="item"><span class="ic">✓</span>Ehrliches Vertrauen</div>
+    </div>
+    <div class="abs less">
+      <div class="lesst goth">Weniger wichtig:</div>
+      <div><span class="xitem">Zeugnisse &amp; Noten<span class="strike"></span></span></div>
+      <div><span class="xitem">Aus welcher Branche Du kommst<span class="strike"></span></span></div>
+    </div>
+  </div>
+
+  <!-- S4: Jobs -->
+  <div class="scene" id="s4">
+    <div class="bg" style="background-image:url(assets/p9.jpg)"></div>
+    <div class="shade"></div>
+    <div class="abs t1 goth">Dein Platz bei uns</div>
+    <div class="abs t2 cond">Wir finden gemeinsam, was zu Dir passt</div>
+    <div class="abs chips">
+      <div class="btn chip cond">Ausbildung</div>
+      <div class="btn chip cond">Vollzeit</div>
+      <div class="btn chip cond">Teilzeit</div>
+      <div class="btn chip cond">Minijob</div>
+    </div>
+    <div class="abs note">Ausbildung zur Fachkraft im Gastgewerbe<br>oder Fachfrau/-mann Systemgastronomie (m/w/d)</div>
+  </div>
+
+  <!-- S5: CTA -->
+  <div class="scene" id="s5">
+    <div class="abs wood"></div>
+    <div class="abs logo-card"><img src="assets/logo.png" alt=""></div>
+    <div class="abs t1 goth">Komm in unsere<br>Gastro-Familie!</div>
+    <div class="abs t2">Schick uns eine liebe Mail oder ein Video:</div>
+    <div class="abs btn cond">bewerbung@tobis-food.de</div>
+    <div class="abs t3">Erzähl uns von Dir, Deinen Interessen<br>und Deinen Wünschen.</div>
+  </div>
+
+  <div id="flash"></div>
+</div>
+
+<script>
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
+const prog=(t,a,b)=>clamp((t-a)/(b-a));
+const eo=x=>1-Math.pow(1-x,3);                       // ease-out cubic
+const back=x=>{const c=1.70158,c3=c+1;return 1+c3*Math.pow(x-1,3)+c*Math.pow(x-1,2)}; // ease-out back
+const lerp=(a,b,x)=>a+(b-a)*x;
+
+const SC=[ ['#s1',0,2.2], ['#s2',2.2,5.0], ['#s3',5.0,8.4], ['#s4',8.4,10.3], ['#s5',10.3,13.0] ];
+const CAPS=['Fondue-Abende','Hütten-Gemütlichkeit','Feste & Events','Biergarten-Sommer','Goldene Stunden an der Waldau'];
+
+function pop(el,t,start,dur=.35,from=.6,y=0){
+  const p=prog(t,start,start+dur);
+  el.style.opacity=clamp(p*2.5);
+  el.style.transform=`translateY(${lerp(y,0,eo(p))}px) scale(${lerp(from,1,back(p))})`;
+}
+
+window.render=function(t){
+  // scene visibility + quick slide-in
+  SC.forEach(([id,a,b])=>{
+    const el=$(id), on=t>=a&&t<b;
+    el.style.opacity=on?1:0;
+    if(on){ const p=eo(prog(t,a,a+.25)); el.style.transform=a===0?'none':`translateY(${lerp(80,0,p)}px) scale(${lerp(1.04,1,p)})`; }
+  });
+  // flash on cuts
+  const cuts=[2.2,5.0,8.4,10.3]; let f=0;
+  cuts.forEach(c=>{ if(t>=c&&t<c+.12) f=lerp(.55,0,(t-c)/.12); });
+  $('#flash').style.opacity=f;
+
+  // S1
+  if(t<2.2){
+    $('#s1 .bg').style.transform=`scale(${lerp(1.22,1.06,eo(prog(t,0,2.2)))})`;
+    pop($('#s1 .tag'),t,0.0,.3,.8,20);
+    pop($('#s1 .l1'),t,0.08,.35,.85,40);
+    pop($('#s1 .l2'),t,0.45,.4,1.9,0);
+    $('#s1 .ul').style.width=lerp(0,560,eo(prog(t,0.9,1.3)))+'px';
+    // little punch at 1.6
+    const pp=prog(t,1.55,1.75); const s=1+Math.sin(pp*Math.PI)*.06;
+    if(t>1.0) $('#s1 .l2').style.transform=`scale(${s})`;
+  }
+  // S2
+  if(t>=2.2&&t<5.0){
+    const lt=t-2.2, n=5, seg=2.8/n, i=Math.min(n-1,Math.floor(lt/seg));
+    $$('#s2 .ph').forEach((ph,k)=>{
+      ph.style.opacity=k===i?1:0;
+      const p=prog(lt,k*seg,(k+1)*seg);
+      ph.querySelector('.bg').style.transform=`scale(${lerp(1.15,1.03,eo(p))}) translateX(${(k%2?-1:1)*lerp(20,0,p)}px)`;
+    });
+    const cap=$('#s2 .cap'); cap.textContent=CAPS[i];
+    const cp=prog(lt,i*seg,i*seg+.2); cap.style.opacity=cp; cap.style.transform=`translateX(${lerp(-60,0,eo(cp))}px)`;
+    pop($('#s2 .title'),lt,0.05,.4,.7,0);
+    pop($('#s2 .logo-card'),lt,0.3,.4,.7,30);
+  }
+  // S3
+  if(t>=5.0&&t<8.4){
+    const lt=t-5.0;
+    pop($('#s3 .wtitle'),lt,0.02,.35,.8,0);
+    $$('#s3 .item').forEach((el,k)=>{
+      const p=prog(lt,.25+k*.24,.25+k*.24+.3);
+      el.style.opacity=clamp(p*2);
+      el.style.transform=`translateX(${lerp(-120,0,eo(p))}px)`;
+      el.querySelector('.ic').style.transform=`scale(${lerp(0,1,back(p))})`;
+    });
+    pop($('#s3 .lesst'),lt,1.75,.3,.9,20);
+    $$('#s3 .xitem').forEach((el,k)=>{
+      const p=prog(lt,1.95+k*.2,2.2+k*.2); el.style.opacity=clamp(p*2);
+      el.querySelector('.strike').style.width=(lerp(0,104,eo(prog(lt,2.3+k*.25,2.6+k*.25))))+'%';
+    });
+  }
+  // S4
+  if(t>=8.4&&t<10.3){
+    const lt=t-8.4;
+    $('#s4 .bg').style.transform=`scale(${lerp(1.12,1.02,eo(prog(lt,0,1.9)))})`;
+    pop($('#s4 .t1'),lt,0.02,.35,.8,0);
+    pop($('#s4 .t2'),lt,0.2,.3,.9,10);
+    $$('#s4 .chip').forEach((el,k)=>pop(el,lt,.35+k*.16,.32,.5,0));
+    pop($('#s4 .note'),lt,1.1,.3,.95,15);
+  }
+  // S5
+  if(t>=10.3){
+    const lt=t-10.3;
+    const lc=$('#s5 .logo-card'), lp=prog(lt,0.0,.4);
+    lc.style.opacity=clamp(lp*2.5); lc.style.transform=`translateX(-50%) scale(${lerp(.6,1,back(lp))})`;
+    pop($('#s5 .t1'),lt,0.2,.4,.8,30);
+    pop($('#s5 .t2'),lt,0.55,.3,.95,15);
+    pop($('#s5 .btn'),lt,0.75,.35,.6,0);
+    // gentle pulse on the button
+    if(lt>1.2){ const s=1+Math.sin((lt-1.2)*5)*.025; $('#s5 .btn').style.transform=`scale(${s})`; }
+    pop($('#s5 .t3'),lt,1.0,.3,.95,15);
+  }
+};
+window.render(0);
+</script>
+</body>
+</html>
