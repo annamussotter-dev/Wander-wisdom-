@@ -267,8 +267,7 @@
     /* ---------- final card ---------- */
     .final { top: auto; bottom: 6cqh; }
     .for { font-family: "Jost", system-ui, sans-serif; font-weight: 500; font-size: 5.6cqw; line-height: 1.2; margin: 3.5cqw 0 0; color: var(--snow); }
-    .for-list { display: flex; flex-wrap: wrap; justify-content: center; gap: 1.8cqw; margin: 2.6cqw auto 0; max-width: 64cqw; }
-    .for-list span { font-family: "Jost", system-ui, sans-serif; font-weight: 400; font-size: 4cqw; line-height: 1; padding: 1.6cqw 3.2cqw; border: 1px solid rgba(226,191,106,0.7); border-radius: 10cqw; color: var(--snow); }
+    .for-list { font-family: "Jost", system-ui, sans-serif; font-weight: 400; font-size: 4.4cqw; line-height: 1.4; margin: 1.6cqw 0 0; color: rgba(247,243,234,0.88); }
     .price { font-family: "Cormorant Garamond", Georgia, serif; font-weight: 500; font-size: 15cqw; line-height: 1; color: var(--gold); margin: 1cqw 0 0; }
     .facts { margin: 1.5cqw 0 0; font-size: 3.9cqw; line-height: 1.5; color: rgba(247,243,234,0.86); }
     .order {
@@ -368,7 +367,7 @@
       <p class="kicker">A Christmas gift to keep</p>
       <h2 class="brand">Wander Wisdom</h2>
       <p class="for">For anyone setting off</p>
-      <p class="for-list"><span>Big trip</span><span>Gap year</span><span>Exchange</span><span>Journey of life</span></p>
+      <p class="for-list">Big trip, gap year, exchange,<br>or the journey of life.</p>
     </div>
     <div class="cap final c6">
       <p class="price">€15</p>
@@ -467,7 +466,7 @@
       const T = SHORT
         ? { s1: 200, belt: null, s2: 2500, untie: 2600, s3: 4700, pins: 5000, s4: 6300, s5: null, s6: 8600 }
         : DUMP
-        ? { s1: 200, belt: null, s2: 3300, untie: 3500, s4: 6600, s3: 9800, pins: 10200, s5: null, s6: 13300 } // what's inside before the map; photos already in the dump
+        ? { s1: 200, belt: null, s2: 2900, untie: 3100, s4: 5500, s3: 8300, pins: 8600, s5: null, s6: 11300 } // what's inside before the map; photos already in the dump
         : { s1: 200, belt: 2200, s2: 3600, untie: 4300, s3: 7200, pins: 8200, s4: 10600, s5: 14000, s6: 17600 };
       at(T.s1, () => { stage.classList.add("go"); scene(1); });       // the book zooms in, "Looking for a meaningful gift?"
       if (T.belt !== null) at(T.belt, () => stage.classList.add("belt-on")); // the moments drift in quietly
