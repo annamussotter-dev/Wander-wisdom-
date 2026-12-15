@@ -93,7 +93,7 @@
     .stage.s3 .book-wrap { transform: translateX(19.5cqw) translateY(-6cqh) rotateX(6deg) scale(0.85); }
     .stage.s4 .book-wrap { transform: translateX(11.5cqw) translateY(-22cqh) rotateX(4deg) scale(0.5); }
     .stage.s5 .book-wrap { transform: translateX(9.2cqw) translateY(-26cqh) rotateX(4deg) scale(0.4); opacity: 0; transition: transform 1.2s ease, opacity 0.6s ease; }
-    .stage.s6 .book-wrap { transform: translateY(-6cqh) rotateX(10deg) rotateY(-24deg) scale(0.78); opacity: 1; }
+    .stage.s6 .book-wrap { transform: translateY(2cqh) rotateX(10deg) rotateY(-24deg) scale(0.66); opacity: 1; }
 
     .book { position: absolute; inset: 0; transform-style: preserve-3d; --t: 3.4cqw; }
     .face { position: absolute; backface-visibility: hidden; -webkit-backface-visibility: hidden; }
@@ -257,6 +257,7 @@
 
     /* ---------- final card ---------- */
     .final { top: auto; bottom: 6cqh; }
+    .for { font-family: "Cormorant Garamond", Georgia, serif; font-style: italic; font-weight: 500; font-size: 6.2cqw; line-height: 1.2; margin: 3cqw auto 0; max-width: 78cqw; color: var(--snow); }
     .price { font-family: "Cormorant Garamond", Georgia, serif; font-weight: 500; font-size: 15cqw; line-height: 1; color: var(--gold); margin: 1cqw 0 0; }
     .facts { margin: 1.5cqw 0 0; font-size: 3.9cqw; line-height: 1.5; color: rgba(247,243,234,0.86); }
     .order {
@@ -320,7 +321,7 @@
     </div>
     <!-- 3 -->
     <div class="cap top c3">
-      <p class="kicker">For the traveller in your life</p>
+      <p class="kicker">Collected wisdom</p>
       <h2 class="mid">Every person they meet adds a page.</h2>
     </div>
     <div class="cap bottom c3b">
@@ -355,10 +356,11 @@
     <div class="cap top c6" style="top: 7cqh">
       <p class="kicker">A Christmas gift to keep</p>
       <h2 class="brand">Wander Wisdom</h2>
+      <p class="for">For anyone setting off: a big trip, a gap year, an exchange, or the journey of life.</p>
     </div>
     <div class="cap final c6">
       <p class="price">€15</p>
-      <p class="facts">A5 softcover, 88 pages<br>For the gap year, the semester abroad or the next big trip<br>Shipping: Germany €2, Europe €5</p>
+      <p class="facts">A5 softcover, 88 pages<br>Shipping: Germany €2, Europe €5</p>
       <a class="order" href="https://www.instagram.com/anna_.mst/" target="_blank" rel="noopener">Order now on Instagram @anna_.mst</a>
     </div>
 
@@ -452,12 +454,15 @@
       // scene times in ms; the 15-second cut skips the photo scene (the photos are already in the dump)
       const T = SHORT
         ? { s1: 200, belt: null, s2: 3000, untie: 3200, s3: 5600, pins: 6000, s4: 7700, s5: null, s6: 10500 }
+        : DUMP
+        ? { s1: 200, belt: null, s2: 3300, untie: 3500, s4: 6600, s3: 9800, pins: 10200, s5: null, s6: 13300 } // what's inside before the map; photos already in the dump
         : { s1: 200, belt: 2200, s2: 3600, untie: 4300, s3: 7200, pins: 8200, s4: 10600, s5: 14000, s6: 17600 };
       at(T.s1, () => { stage.classList.add("go"); scene(1); });       // the book zooms in, "Looking for a meaningful gift?"
       if (T.belt !== null) at(T.belt, () => stage.classList.add("belt-on")); // the moments drift in quietly
       at(T.s2, () => scene(2));                                        // the book turns: what it is
       at(T.untie, () => stage.classList.add("untie"));                 // the bow unties, the ribbon unfolds
-      at(T.s3, () => { scene(3); stage.classList.remove("s1", "s2"); }); // the book opens on the map
+      at(T.s3, () => { scene(3); stage.classList.remove("s1", "s2", "s4"); }); // the map with the people
+      if (T.s4 < T.s3) at(T.s4, () => stage.classList.remove("s1", "s2"));    // long version: straight into what's inside
       at(T.pins, () => stage.classList.add("pins"));                   // the people appear
       at(T.s4, () => scene(4));                                        // what's inside
       if (T.s5 !== null) at(T.s5, () => scene(5));                     // moments you collect
