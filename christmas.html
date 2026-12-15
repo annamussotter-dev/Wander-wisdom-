@@ -455,10 +455,10 @@
         const pics = [...document.querySelectorAll(".dp")];
         const dump = document.querySelector(".dump");
         dump.classList.remove("out"); pics.forEach((d) => d.classList.remove("in"));
-        const step = SHORT ? 180 : 230;
+        const step = SHORT ? 180 : 420;
         pics.forEach((d, k) => at(100 + k * step, () => d.classList.add("in")));
-        at(SHORT ? 1950 : 2450, () => dump.classList.add("out"));
-        OFFSET = SHORT ? 2300 : 2800; // the book starts zooming in at 2.5 s (short) or 3 s
+        at(SHORT ? 1950 : 4300, () => dump.classList.add("out"));
+        OFFSET = SHORT ? 2300 : 4800; // the book starts zooming in at 2.5 s (short) or 3 s
       }
       stage.className = "stage"; stage.dataset.scene = "0";
       void stage.offsetWidth;
@@ -466,7 +466,7 @@
       const T = SHORT
         ? { s1: 200, belt: null, s2: 2500, untie: 2600, s3: 4700, pins: 5000, s4: 6300, s5: null, s6: 8600 }
         : DUMP
-        ? { s1: 200, belt: null, s2: 2900, untie: 3100, s4: 5500, s3: 8300, pins: 8600, s5: null, s6: 11300 } // what's inside before the map; photos already in the dump
+        ? { s1: 200, belt: null, s2: 3400, untie: 3600, s4: 6500, s3: 9800, pins: 10100, s5: null, s6: 13300 } // what's inside before the map; photos already in the dump
         : { s1: 200, belt: 2200, s2: 3600, untie: 4300, s3: 7200, pins: 8200, s4: 10600, s5: 14000, s6: 17600 };
       at(T.s1, () => { stage.classList.add("go"); scene(1); });       // the book zooms in, "Looking for a meaningful gift?"
       if (T.belt !== null) at(T.belt, () => stage.classList.add("belt-on")); // the moments drift in quietly

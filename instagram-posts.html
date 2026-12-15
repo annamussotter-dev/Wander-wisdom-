@@ -18,7 +18,7 @@
     background: radial-gradient(120% 75% at 50% 45%, var(--pine-light) 0%, var(--pine) 60%, #0a2019 100%);
   }
   .post::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: radial-gradient(130% 90% at 50% 45%, transparent 58%, rgba(0,0,0,0.4) 100%); }
-  .snow { position: absolute; inset: 0; pointer-events: none;
+  .snow { display: none; position: absolute; inset: 0; pointer-events: none;
     background-image: radial-gradient(circle, rgba(247,243,234,0.5) 1.4px, transparent 2px), radial-gradient(circle, rgba(247,243,234,0.35) 1px, transparent 1.6px);
     background-size: 137px 151px, 89px 97px; background-position: 13px 41px, 57px 7px; }
   .glow { position: absolute; left: 50%; top: 52%; width: 1300px; height: 1300px; transform: translate(-50%, -50%);
@@ -32,7 +32,7 @@
   .spacer { flex: 1; }
 
   /* wrapped book */
-  .gift { position: relative; width: 420px; transform: rotate(-6deg); filter: drop-shadow(0 40px 50px rgba(0,0,0,0.5)); }
+  .gift { position: relative; width: 360px; margin-top: 30px; transform: rotate(-6deg); filter: drop-shadow(0 40px 50px rgba(0,0,0,0.5)); }
   .gift img { display: block; width: 100%; border-radius: 4px; }
   .gift .rv, .gift .rh { position: absolute; background: linear-gradient(90deg, #8f1b22, var(--red) 35%, #d4474e 55%, var(--red) 75%, #8f1b22); }
   .gift .rv { top: -2%; bottom: -2%; left: 58%; width: 9%; }
@@ -72,7 +72,7 @@
       <svg viewBox="0 0 200 120"><path d="M92 62 L70 118 L84 112 L94 118 L100 66Z M108 62 L130 118 L116 112 L106 118 L100 66Z" fill="#a51f27"/><path d="M100 60 C70 10, 15 5, 20 45 C24 75, 70 72, 100 60Z" fill="#c22a32"/><path d="M100 60 C80 30, 40 25, 40 45 C42 62, 75 64, 100 60Z" fill="#9c1d25"/><path d="M100 60 C130 10, 185 5, 180 45 C176 75, 130 72, 100 60Z" fill="#c22a32"/><path d="M100 60 C120 30, 160 25, 160 45 C158 62, 125 64, 100 60Z" fill="#9c1d25"/><circle cx="100" cy="60" r="13" fill="#d4474e"/></svg>
     </div>
     <div class="spacer"></div>
-    <p class="small">A gift with meaning, for the traveller in your life.</p>
+    <p class="small" style="font-size: 38px">A gift with meaning for anyone setting off:<br>a trip, a gap year, an exchange year,<br>or simply for life.</p>
   </div>
 </section>
 
