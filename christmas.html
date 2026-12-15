@@ -231,6 +231,24 @@
     .pol img { display: block; width: 100%; aspect-ratio: 4 / 5; object-fit: cover; }
     .belt { filter: blur(0.45cqw) saturate(0.85); }
 
+    /* ---------- photo dump intro ---------- */
+    .dump { position: absolute; inset: 0; z-index: 6; pointer-events: none; display: none; }
+    .dump-mode .dump { display: block; }
+    .dump-mode .belt { display: none; }
+    .dp {
+      position: absolute; left: 50%; top: 47%; width: 68cqw; margin: 0;
+      background: #fbf8f1; padding: 2.2cqw 2.2cqw 9cqw;
+      box-shadow: 0 3cqw 7cqw -2cqw rgba(0,0,0,0.65);
+      opacity: 0;
+      transform: translate(calc(-50% + var(--x)), calc(-50% + var(--y))) rotate(var(--r)) scale(1.18);
+    }
+    .dp img { display: block; width: 100%; aspect-ratio: 4 / 5; object-fit: cover; }
+    .dp.in {
+      opacity: 1; transform: translate(calc(-50% + var(--x)), calc(-50% + var(--y))) rotate(var(--r)) scale(1);
+      transition: transform 0.22s cubic-bezier(.2,.9,.3,1), opacity 0.08s linear;
+    }
+    .dump.out { transition: transform 0.7s cubic-bezier(.5,0,.7,.4), opacity 0.6s ease; transform: translateY(12cqh) scale(0.85); opacity: 0; }
+
     /* ---------- final card ---------- */
     .final { top: auto; bottom: 6cqh; }
     .price { font-family: "Cormorant Garamond", Georgia, serif; font-weight: 500; font-size: 15cqw; line-height: 1; color: var(--gold); margin: 1cqw 0 0; }
@@ -278,6 +296,8 @@
   <main class="stage" id="stage" data-scene="0" aria-label="Wander Wisdom as a Christmas gift">
     <div class="glow" aria-hidden="true"></div>
     <canvas class="snow" id="snow" aria-hidden="true"></canvas>
+    <!-- photo dump intro (only with ?dump): real moments land on a pile -->
+    <div class="dump" aria-hidden="true"><figure class="dp" style="--r:8.7deg;--x:-1.5cqw;--y:-4.5cqh"><img src="images/moment-kitchen.webp" alt=""></figure><figure class="dp" style="--r:-4.9deg;--x:-6.2cqw;--y:0.1cqh"><img src="images/moment-boat-cover.webp" alt=""></figure><figure class="dp" style="--r:-3.1deg;--x:-1.1cqw;--y:-2.6cqh"><img src="images/wisdom-entries-water.webp" alt=""></figure><figure class="dp" style="--r:2.9deg;--x:0.9cqw;--y:4.5cqh"><img src="images/moment-grandpa.webp" alt=""></figure><figure class="dp" style="--r:-6.3deg;--x:-1.4cqw;--y:4.8cqh"><img src="images/moment-writing-event.webp" alt=""></figure><figure class="dp" style="--r:-6.1deg;--x:-5.1cqw;--y:-0.8cqh"><img src="images/moment-harbour.webp" alt=""></figure><figure class="dp" style="--r:-6.2deg;--x:0.8cqw;--y:1.8cqh"><img src="images/wisdom-drawing.webp" alt=""></figure><figure class="dp" style="--r:-6.3deg;--x:1.9cqw;--y:-1.3cqh"><img src="images/moment-writing-boat.webp" alt=""></figure><figure class="dp" style="--r:-6.2deg;--x:1.7cqw;--y:-0.0cqh"><img src="images/moment-reading-group.webp" alt=""></figure><figure class="dp" style="--r:7.6deg;--x:-0.5cqw;--y:4.2cqh"><img src="images/anna-with-journal.webp" alt=""></figure></div>
     <!-- real moments with the journal, running past like a conveyor belt -->
     <div class="belt" aria-hidden="true"><div class="track"><figure class="pol" style="--r:-3deg;--y:0cqh"><img src="images/moment-kitchen.webp" alt=""></figure><figure class="pol" style="--r:2deg;--y:1.2cqh"><img src="images/wisdom-entries-water.webp" alt=""></figure><figure class="pol" style="--r:-1.5deg;--y:-0.6cqh"><img src="images/moment-boat-cover.webp" alt=""></figure><figure class="pol" style="--r:3deg;--y:0.8cqh"><img src="images/moment-writing-event.webp" alt=""></figure><figure class="pol" style="--r:-2.5deg;--y:-1cqh"><img src="images/moment-grandpa.webp" alt=""></figure><figure class="pol" style="--r:1.5deg;--y:0.4cqh"><img src="images/wisdom-drawing.webp" alt=""></figure><figure class="pol" style="--r:-2deg;--y:1cqh"><img src="images/moment-harbour.webp" alt=""></figure><figure class="pol" style="--r:2.5deg;--y:-0.8cqh"><img src="images/moment-writing-boat.webp" alt=""></figure><figure class="pol" style="--r:-1deg;--y:0.6cqh"><img src="images/moment-reading-group.webp" alt=""></figure><figure class="pol" style="--r:2deg;--y:-0.4cqh"><img src="images/anna-with-journal.webp" alt=""></figure><figure class="pol" style="--r:-3deg;--y:0cqh"><img src="images/moment-kitchen.webp" alt=""></figure><figure class="pol" style="--r:2deg;--y:1.2cqh"><img src="images/wisdom-entries-water.webp" alt=""></figure><figure class="pol" style="--r:-1.5deg;--y:-0.6cqh"><img src="images/moment-boat-cover.webp" alt=""></figure><figure class="pol" style="--r:3deg;--y:0.8cqh"><img src="images/moment-writing-event.webp" alt=""></figure><figure class="pol" style="--r:-2.5deg;--y:-1cqh"><img src="images/moment-grandpa.webp" alt=""></figure><figure class="pol" style="--r:1.5deg;--y:0.4cqh"><img src="images/wisdom-drawing.webp" alt=""></figure><figure class="pol" style="--r:-2deg;--y:1cqh"><img src="images/moment-harbour.webp" alt=""></figure><figure class="pol" style="--r:2.5deg;--y:-0.8cqh"><img src="images/moment-writing-boat.webp" alt=""></figure><figure class="pol" style="--r:-1deg;--y:0.6cqh"><img src="images/moment-reading-group.webp" alt=""></figure><figure class="pol" style="--r:2deg;--y:-0.4cqh"><img src="images/anna-with-journal.webp" alt=""></figure></div></div>
     <div class="grain" aria-hidden="true"></div>
@@ -379,6 +399,8 @@
     const params = new URLSearchParams(location.search);
     if (params.has("video")) document.body.classList.add("video-mode");
     const SLOW = Math.max(1, +params.get("slow") || 1); // only for recording the video frame by frame
+    const DUMP = params.has("dump"); if (DUMP) document.body.classList.add("dump-mode");
+    let OFFSET = 0; // the main story starts later when the photo dump plays first
 
     /* ---------- falling snow ---------- */
     const canvas = document.getElementById("snow"), ctx = canvas.getContext("2d");
@@ -403,10 +425,21 @@
 
     /* ---------- the story, scene by scene ---------- */
     let timers = [];
-    const at = (ms, fn) => timers.push(setTimeout(fn, ms * SLOW));
+    const at = (ms, fn) => timers.push(setTimeout(fn, (ms + OFFSET) * SLOW));
     const scene = (n) => { stage.dataset.scene = n; stage.classList.add("s" + n); };
     function play() {
       timers.forEach(clearTimeout); timers = [];
+      OFFSET = 0;
+      if (DUMP) {
+        // fast at first, then slower: each photo lands on the pile
+        const pics = [...document.querySelectorAll(".dp")];
+        const dump = document.querySelector(".dump");
+        dump.classList.remove("out"); pics.forEach((d) => d.classList.remove("in"));
+        const times = [100, 260, 420, 580, 740, 930, 1150, 1420, 1750, 2150];
+        pics.forEach((d, k) => at(times[k], () => d.classList.add("in")));
+        at(2950, () => dump.classList.add("out"));
+        OFFSET = 3300;
+      }
       stage.className = "stage"; stage.dataset.scene = "0";
       void stage.offsetWidth;
       at(200, () => { stage.classList.add("go"); scene(1); });                                   // the book zooms in, "Looking for a meaningful gift?"
