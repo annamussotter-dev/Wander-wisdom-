@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Cagliostro&family=Libre+Baskerville:wght@400;700&display=block" rel="stylesheet">
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{width:1080px;height:1920px;overflow:hidden;background:#000}
+  #stage{position:relative;width:1080px;height:1920px;overflow:hidden;font-family:'Cagliostro',sans-serif}
+  .abs{position:absolute}
+  .c{left:60px;right:60px;text-align:center}
+  #bg{position:absolute;left:-5%;right:-5%;top:-3%;height:1420px;background-size:cover;background-position:center}
+  #panel{position:absolute;left:0;right:0;top:930px;bottom:0}
+  #kick{top:1120px;font-size:60px}
+  #head{left:0;right:0;top:1190px;font-size:132px;line-height:1;white-space:nowrap}
+  #sw{position:absolute;left:290px;top:1335px;width:500px;height:40px;overflow:visible}
+  #sw path{fill:none;stroke-width:9;stroke-linecap:round}
+  #body{left:0;right:0;top:1385px;font-size:50px;line-height:1.36;white-space:nowrap}
+  #small{top:1590px;font-size:42px}
+  #tag{top:1650px;font-family:'Libre Baskerville',serif;font-size:56px}
+  #tag .h{color:#c8352e}
+  #tag .d{font-family:'Cagliostro',sans-serif;font-size:42px;margin-left:16px}
+  .flake{position:absolute;border-radius:50%;background:#fff;filter:blur(1px)}
+
+  /* Farbwelten */
+  .green #panel{background:linear-gradient(180deg,rgba(24,64,34,0) 0%,rgba(24,64,34,.88) 20%,#163a20 42%,#10301a 100%)}
+  .green{color:#f6efdc} .green #kick{color:#f08a7e} .green #sw path{stroke:#c8352e} .green #tag{color:#f6efdc} .green #tag .h{color:#f08a7e} .green #small{color:#e9d9a8}
+  .red #panel{background:linear-gradient(180deg,rgba(130,26,24,0) 0%,rgba(130,26,24,.88) 20%,#7d1a18 42%,#5e1412 100%)}
+  .red{color:#fbf2e2} .red #kick{color:#f3d27a} .red #sw path{stroke:#f3d27a} .red #tag{color:#fbf2e2} .red #tag .h{color:#f3d27a} .red #small{color:#f3d27a}
+  .beige #panel{background:linear-gradient(180deg,rgba(241,232,214,0) 0%,rgba(241,232,214,.9) 20%,#f1e8d6 42%,#e8dcc2 100%)}
+  .beige{color:#1f4a2a} .beige #kick{color:#b32a24} .beige #sw path{stroke:#b32a24} .beige #tag{color:#2f6b3a} .beige #small{color:#7a5a2a}
+</style>
+</head>
+<body>
+<div id="stage">
+  <div id="bg"></div>
+  <div id="panel"></div>
+  <div class="abs c" id="kick"></div>
+  <div class="abs c" id="head"></div>
+  <svg id="sw" viewBox="0 0 600 40" preserveAspectRatio="none"><path d="M8 26 C 150 6, 300 34, 450 14 S 580 18, 592 12"/></svg>
+  <div class="abs c" id="body"></div>
+  <div class="abs c" id="small"></div>
+  <div class="abs c" id="tag"><span class="h">#</span>waldauerle<span class="d">· 25.–30. Dez. geöffnet</span></div>
+  <div id="snow"></div>
+</div>
+<script>
+const V={
+  morgen1:{img:'x20.jpg',pos:'center 58%',theme:'beige',kick:'Na, schon wach?',head:'Guten Morgen!',
+    body:'Heute noch keine Pläne?<br>Komm vorbei auf Glühwein, Kuchen<br>oder Kaffee – ganz wie Dein Herz begehrt.'},
+  morgen2:{img:'x21.jpg',pos:'center 62%',theme:'green',kick:'Raus aus dem Pyjama,',head:'Guten Morgen!',
+    body:'Verschönere Deine Weihnachtszeit<br>mit einem kleinen Besuch bei uns.',small:'Glühwein · Kuchen · Kaffee · kleine Leckereien'},
+  abend1:{img:'x22.jpg',pos:'center 75%',theme:'red',kick:'Heute Abend?',head:'Glühwein-Zeit!',
+    body:'Komm auf einen Glühwein oder ein<br>heißes Getränk vorbei und lass den<br>Weihnachtstag gemütlich ausklingen.'},
+  abend2:{img:'x18.jpg',pos:'center 45%',theme:'green',kick:'Lichter an,',head:'Guten Abend!',
+    body:'Lass den Weihnachtsabend bei uns<br>schön ausklingen – mit Glühwein<br>unter Sternen.'},
+  abend3:{img:'x23.jpg',pos:'center 72%',theme:'beige',kick:'Hunger auf was Warmes?',head:'Ab ins Fass!',
+    body:'Frische Dinnete, Glühwein<br>&amp; gute Gesellschaft –<br>wir freuen uns auf Dich.'},
+  abend4:{img:'x19.jpg',pos:'center 62%',theme:'red',kick:'Noch keine Pläne heute Abend?',head:'Komm vorbei!',
+    body:'Glühwein, Kakao &amp; Lichterglanz –<br>der schönste Ausklang für<br>Deine Weihnachtstage.'},
+};
+const cfg=V[new URLSearchParams(location.search).get('v')||'morgen1'];
+const $=s=>document.querySelector(s);
+document.body.className=cfg.theme;
+$('#bg').style.backgroundImage=`url(assets/${cfg.img})`; $('#bg').style.backgroundPosition=cfg.pos;
+$('#kick').innerHTML=cfg.kick; $('#head').innerHTML=cfg.head; $('#body').innerHTML=cfg.body; $('#small').innerHTML=cfg.small||'';
+if(!cfg.small){ $('#tag').style.top='1610px'; }
+
+const clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)), prog=(t,a,b)=>clamp((t-a)/(b-a));
+const eo=x=>1-Math.pow(1-x,3), eio=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2, lerp=(a,b,x)=>a+(b-a)*x;
+let seed=11; const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
+const FL=[...Array(55)].map(()=>({x:rnd()*1080,y:rnd()*1920,r:4+rnd()*8,v:45+rnd()*60,w:12+rnd()*22,ph:rnd()*6.28,o:.45+rnd()*.4}));
+FL.forEach(f=>{const d=document.createElement('div');d.className='flake';d.style.width=d.style.height=f.r+'px';$('#snow').appendChild(d);f.el=d;});
+
+function write(el,t,a,d){const p=eio(prog(t,a,a+d));el.style.opacity=p>0?1:0;el.style.clipPath=`inset(-25% ${lerp(100,-5,p)}% -25% -5%)`;}
+function fade(el,t,a,d=.7,y=20){const p=eo(prog(t,a,a+d));el.style.opacity=p;el.style.transform=`translateY(${lerp(y,0,p)}px)`;}
+
+window.render=function(t){
+  $('#bg').style.transform=`scale(${lerp(1.12,1.03,eio(prog(t,0,9)))})`;
+  $('#bg').style.opacity=eo(prog(t,0,.6));
+  fade($('#kick'),t,.4,.7);
+  write($('#head'),t,.9,1.0);
+  const sp=eio(prog(t,1.9,2.4)), p=$('#sw path'); p.style.strokeDasharray=700; p.style.strokeDashoffset=700*(1-sp);
+  fade($('#body'),t,2.3,.8);
+  fade($('#small'),t,3.1,.7);
+  fade($('#tag'),t,3.5,.7);
+  FL.forEach(f=>{const y=((f.y+f.v*t)%2000)-40,x=f.x+Math.sin(t*.8+f.ph)*f.w;f.el.style.transform=`translate(${x}px,${y}px)`;f.el.style.opacity=f.o*clamp(t/.6);});
+};
+window.render(0);
+</script>
+</body>
+</html>
