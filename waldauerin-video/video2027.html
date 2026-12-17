@@ -22,12 +22,13 @@
   .pol{position:absolute;width:600px;background:#fdfbf5;padding:26px 26px 0;box-shadow:0 22px 50px rgba(0,0,0,.45);opacity:0}
   .pol .img{width:548px;height:548px;background-size:cover;background-position:center}
   .pol .cap{height:110px;display:flex;align-items:center;justify-content:center;font-size:56px;color:#333}
-  .pol.sm{width:450px;padding:22px 22px 0}
-  .pol.sm .img{width:406px;height:406px}
-  .pol.sm .cap{height:96px;font-size:50px}
-  #p .year{top:1335px;font-size:210px;line-height:1;color:var(--gold)}
-  #p .l1{top:1550px;font-size:76px}
-  #p .l2{top:1650px;font-size:96px}
+  #p .flash{position:absolute;inset:0;opacity:0}
+  #p .flash .ph{position:absolute;inset:0;opacity:0;overflow:hidden}
+  #p .flash .dim{position:absolute;inset:0;background:rgba(8,35,10,.35)}
+  #p .year{top:640px;font-size:300px;line-height:1;color:var(--gold);text-shadow:0 10px 40px rgba(0,0,0,.45);z-index:2}
+  #p .l1{top:880px;font-size:112px}
+  #p .l2{top:1010px;font-size:72px}
+  #p .l3{top:1190px;font-size:124px;color:var(--gold)}
 
   /* B · Du liebst … */
   #b .top{left:0;right:0;top:0;height:880px;-webkit-mask-image:linear-gradient(180deg,#000 75%,transparent 100%);mask-image:linear-gradient(180deg,#000 75%,transparent 100%)}
@@ -67,15 +68,22 @@
 <body>
 <div id="stage">
 
-  <!-- P · Polaroids als Hook -->
+  <!-- P · Intro: 2027 zoomt rein, schnelle Bilder, dann Text -->
   <div class="scene greenbg" id="p">
-    <div class="pol sm" style="left:60px;top:150px"><div class="img" style="background-image:url(assets/p7.jpg);background-position:center 85%"></div><div class="cap">Biergarten</div></div>
-    <div class="pol sm" style="left:570px;top:200px"><div class="img" style="background-image:url(assets/p14.jpg);background-position:center 55%"></div><div class="cap">Waldauerle</div></div>
-    <div class="pol sm" style="left:80px;top:740px"><div class="img" style="background-image:url(assets/p6.jpg);background-position:center 45%"></div><div class="cap">Hüttenabend</div></div>
-    <div class="pol sm" style="left:560px;top:770px"><div class="img" style="background-image:url(assets/p15.jpg);background-position:center 30%"></div><div class="cap">am Fernsehturm</div></div>
+    <div class="flash">
+      <div class="ph"><div class="bg" style="background-image:url(assets/p7.jpg);background-position:center bottom"></div></div>
+      <div class="ph"><div class="bg" style="background-image:url(assets/p14.jpg)"></div></div>
+      <div class="ph"><div class="bg" style="background-image:url(assets/p8.jpg)"></div></div>
+      <div class="ph"><div class="bg" style="background-image:url(assets/p15.jpg);background-position:center 35%"></div></div>
+      <div class="ph"><div class="bg" style="background-image:url(assets/p6.jpg)"></div></div>
+      <div class="ph"><div class="bg" style="background-image:url(assets/p4.jpg);background-position:30% center"></div></div>
+      <div class="dim"></div>
+    </div>
     <div class="abs c year">2027</div>
-    <div class="abs c l1">Neues Jahr. Neue Familie.</div>
-    <div class="abs c l2">Wir suchen Dich.</div>
+    <div class="abs c l1">Ein neues Jahr</div>
+    <div class="abs c l2">mit einer neuen, tollen Familie.</div>
+    <div class="abs c l3">Wir suchen Dich.</div>
+    <svg class="swash" id="sw-p" style="left:290px;top:1340px;width:500px" viewBox="0 0 600 40" preserveAspectRatio="none"><path d="M8 26 C 150 6, 300 34, 450 14 S 580 18, 592 12"/></svg>
   </div>
 
   <!-- B · Du liebst … -->
@@ -170,17 +178,25 @@ window.render=function(t){
   });
   const on=(a,b)=>t>=a&&t<b+XF;
 
-  // P · Polaroids
+  // P · Intro
   if(on(0,6.8)){
-    const rots=[-6,5,4,-5];
-    $$('#p .pol').forEach((el,k)=>drop(el,t,.1+k*.75,rots[k]));
-    // ganz leichtes Reinzoomen der ganzen Szene
-    const z=lerp(1.0,1.05,eio(prog(t,0,7.5)));
-    $$('#p .pol').forEach(el=>el.style.transform+=` scale(${z})`);
-    const y=$('#p .year'), yp=eo(prog(t,3.2,4.1));
-    y.style.opacity=yp; y.style.transform=`scale(${lerp(1.6,1,yp)})`;
-    write($('#p .l1'),t,4.2,1.0);
-    write($('#p .l2'),t,5.0,1.0);
+    // 1) 2027 zoomt kraftvoll rein
+    const y=$('#p .year'), zp=eo(prog(t,0,.9));
+    // 3) danach wandert 2027 nach oben
+    const up=eio(prog(t,2.6,3.2));
+    y.style.opacity=clamp(zp*1.6);
+    y.style.transform=`translateY(${lerp(0,-170,up)}px) scale(${lerp(3.5,1,zp)*lerp(1,.8,up)})`;
+    // 2) schnelle Bilderfolge hinter der Zahl
+    const fl=$('#p .flash'), n=6, a0=1.0, seg=.26;
+    fl.style.opacity=t<a0?0:1-eio(prog(t,a0+n*seg,a0+n*seg+.4));
+    $$('#p .flash .ph').forEach((ph,k)=>{
+      const a=a0+k*seg; ph.style.opacity=t>=a?1:0;
+      ph.querySelector('.bg').style.transform=`scale(${lerp(1.28,1.06,eo(prog(t,a,a+seg+.1)))})`;
+    });
+    write($('#p .l1'),t,3.2,.9);
+    write($('#p .l2'),t,3.9,1.0);
+    write($('#p .l3'),t,4.9,.9);
+    swash($('#sw-p'),t,5.6,.6);
   }
   // B · Du liebst …
   if(on(6.8,12.4)){
