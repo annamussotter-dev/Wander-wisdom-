@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Cagliostro&display=block" rel="stylesheet">
+<style>
+  :root{ --paper:#fbf7ec; --ink:#23231f; --green:#123f17; --green2:#0b2e0f; --cream:#f6efdc; --gold:#e9b85a; --pink:#e9a9c2; }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{width:1080px;height:1920px;overflow:hidden;background:#000}
+  #stage{position:relative;width:1080px;height:1920px;overflow:hidden;font-family:'Cagliostro',sans-serif;color:var(--ink)}
+  .scene{position:absolute;inset:0;opacity:0;overflow:hidden}
+  .abs{position:absolute}
+  .c{left:0;right:0;text-align:center;white-space:nowrap}
+  .bg{position:absolute;inset:-6%;background-size:cover;background-position:center}
+  .paper{background:var(--paper)}
+  .greenbg{background:radial-gradient(ellipse at 50% 45%,#1d5a22 0%,var(--green) 45%,var(--green2) 100%);color:var(--cream)}
+  .glow{position:absolute;left:-10%;right:-10%;height:900px;background:radial-gradient(ellipse at center,rgba(246,207,122,.7) 0%,rgba(246,207,122,.22) 40%,rgba(246,207,122,0) 70%);filter:blur(10px)}
+  .swash{position:absolute;height:40px;overflow:visible}
+  .swash path{fill:none;stroke:var(--gold);stroke-width:9;stroke-linecap:round}
+
+  /* P · Polaroids */
+  .pol{position:absolute;width:600px;background:#fdfbf5;padding:26px 26px 0;box-shadow:0 22px 50px rgba(0,0,0,.45);opacity:0}
+  .pol .img{width:548px;height:548px;background-size:cover;background-position:center}
+  .pol .cap{height:110px;display:flex;align-items:center;justify-content:center;font-size:56px;color:#333}
+  #p .flash{position:absolute;inset:0;opacity:0}
+  #p .flash .ph{position:absolute;inset:0;opacity:0;overflow:hidden}
+  #p .flash .dim{position:absolute;inset:0;background:rgba(8,35,10,.35)}
+  #p .year{top:640px;font-size:300px;line-height:1;color:var(--gold);text-shadow:0 10px 40px rgba(0,0,0,.45);z-index:2}
+  #p .l1{top:880px;font-size:112px}
+  #p .l2{top:1010px;font-size:72px}
+  #p .l3{top:1190px;font-size:124px;color:var(--gold)}
+
+  /* B · Du liebst … */
+  #b .top{left:0;right:0;top:0;height:880px;-webkit-mask-image:linear-gradient(180deg,#000 75%,transparent 100%);mask-image:linear-gradient(180deg,#000 75%,transparent 100%)}
+  #b .top .ph{position:absolute;inset:0;opacity:0;overflow:hidden}
+  #b .glow{top:1050px}
+  #b .ln{left:90px;font-size:84px;white-space:nowrap}
+  #b .ln.sm{font-size:58px;color:#5b5b52}
+  #b .end{top:1480px;font-size:96px;color:var(--green)}
+
+  /* C · Restaurants */
+  #c .ph{position:absolute;inset:0;opacity:0}
+  #c .shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,46,15,.85) 0%,rgba(11,46,15,0) 22%,rgba(11,46,15,0) 50%,rgba(11,46,15,.88) 82%)}
+  #c .head{top:150px;font-size:90px;color:var(--cream)}
+  #c .v{left:0;right:0;top:1180px;text-align:center;color:var(--cream);opacity:0}
+  #c .v .n{font-size:140px;line-height:1}
+  #c .v .t{font-size:58px;margin-top:40px}
+  #c .niceph{background:#173c2a}
+  #c .niceph img{position:absolute;left:90px;top:470px;width:900px}
+
+  /* D · Dein Platz (grün) */
+  #d .t1{top:560px;font-size:90px;line-height:1.2}
+  #d .jobs{top:900px;font-size:84px;color:var(--gold);line-height:1.5}
+  #d .pol{left:300px;top:1180px;width:480px;transform:rotate(-4deg)}
+  #d .pol .img{width:428px;height:340px}
+  #d .pol .cap{height:90px;font-size:46px}
+
+  /* E · CTA */
+  #e .glow{top:420px}
+  #e .photo{left:0;right:0;bottom:0;height:620px;overflow:hidden;-webkit-mask-image:linear-gradient(0deg,#000 55%,transparent 100%);mask-image:linear-gradient(0deg,#000 55%,transparent 100%)}
+  #e .t1{top:250px;font-size:116px}
+  #e .t2{top:420px;font-size:56px;color:#4a4a42;line-height:1.35}
+  #e .jobs2{top:805px;font-size:54px;color:#5d7a4f}
+  #e .mail{top:640px;font-size:76px;color:var(--green)}
+  #e .t3{top:930px;font-size:96px;color:var(--green)}
+  #e .t4{top:1060px;font-size:60px}
+</style>
+</head>
+<body>
+<div id="stage">
+
+  <!-- P · Intro: 2027 zoomt rein, schnelle Bilder, dann Text -->
+  <div class="scene greenbg" id="p">
+    <div class="flash">
+      <div class="ph"><div class="bg" style="background-image:url(assets/p7.jpg);background-position:center bottom"></div></div>
+      <div class="ph"><div class="bg" style="background-image:url(assets/p14.jpg)"></div></div>
+      <div class="ph"><div class="bg" style="background-image:url(assets/p15.jpg);background-position:center 35%"></div></div>
+      <div class="dim"></div>
+    </div>
+    <div class="abs c year">2027</div>
+    <div class="abs c l1">Ein neues Jahr</div>
+    <div class="abs c l2">mit einer neuen, tollen Familie.</div>
+    <div class="abs c l3">Wir suchen Dich.</div>
+    <svg class="swash" id="sw-p" style="left:290px;top:1340px;width:500px" viewBox="0 0 600 40" preserveAspectRatio="none"><path d="M8 26 C 150 6, 300 34, 450 14 S 580 18, 592 12"/></svg>
+  </div>
+
+  <!-- B · Du liebst … -->
+  <div class="scene paper" id="b">
+    <div class="glow"></div>
+    <div class="abs top">
+      <div class="ph"><div class="bg" style="background-image:url(assets/p4.jpg);background-position:30% center"></div></div>
+      <div class="ph"><div class="bg" style="background-image:url(assets/p6.jpg)"></div></div>
+      <div class="ph"><div class="bg" style="background-image:url(assets/p8.jpg)"></div></div>
+      <div class="ph"><div class="bg" style="background-image:url(assets/p15.jpg);background-position:center 85%"></div></div>
+    </div>
+    <div class="abs ln" style="top:900px">Du liebst Menschen.</div>
+    <div class="abs ln" style="top:1015px">Du liebst gutes Essen.</div>
+    <div class="abs ln" style="top:1130px">Du liebst Wein.</div>
+    <div class="abs ln sm" style="top:1255px">Oder eine verdammt gute Currywurst.</div>
+    <div class="abs c end">Dann passt Du zu uns.</div>
+    <svg class="swash" id="sw-b" style="left:250px;top:1600px;width:580px" viewBox="0 0 600 40" preserveAspectRatio="none"><path d="M8 26 C 150 6, 300 34, 450 14 S 580 18, 592 12"/></svg>
+  </div>
+
+  <!-- C · Wo fühlst Du Dich wohl? -->
+  <div class="scene" id="c">
+    <div class="ph"><div class="bg" style="background-image:url(assets/p14.jpg);background-position:center 60%"></div></div>
+    <div class="ph"><div class="bg" style="background-image:url(assets/p6.jpg)"></div></div>
+    <div class="ph"><div class="bg" style="background-image:url(assets/p15.jpg);background-position:center 40%"></div></div>
+    <div class="ph niceph"><img src="assets/nice_logo.png" alt=""></div>
+    <div class="shade"></div>
+    <div class="abs c head">Wo fühlst Du Dich wohl?</div>
+    <div class="abs v"><div class="n">Waldauerle</div><div class="t">draußen im Grünen</div></div>
+    <div class="abs v"><div class="n">Waldauerin</div><div class="t">wo es sich nach Urlaub anfühlt</div></div>
+    <div class="abs v"><div class="n">tobi's</div><div class="t">bei eben dieser Currywurst</div></div>
+    <div class="abs v"><div class="n">NICE</div><div class="t">ab März – von Anfang an dabei</div></div>
+    <svg class="swash" id="sw-c" style="left:290px;top:1310px;width:500px" viewBox="0 0 600 40" preserveAspectRatio="none"><path d="M8 26 C 150 6, 300 34, 450 14 S 580 18, 592 12"/></svg>
+  </div>
+
+  <!-- D · Dein Platz -->
+  <div class="scene greenbg" id="d">
+    <div class="abs c t1">Gemeinsam finden wir<br>Deinen perfekten Platz.</div>
+    <svg class="swash" id="sw-d" style="left:290px;top:820px;width:500px" viewBox="0 0 600 40" preserveAspectRatio="none"><path d="M8 26 C 150 6, 300 34, 450 14 S 580 18, 592 12"/></svg>
+    <div class="abs c jobs">Ausbildung · Vollzeit<br>Teilzeit · Minijob</div>
+    <div class="pol"><div class="img" style="background-image:url(assets/p4.jpg);background-position:30% 70%"></div><div class="cap">Deine Gastro-Familie</div></div>
+  </div>
+
+  <!-- E · CTA -->
+  <div class="scene paper" id="e">
+    <div class="glow"></div>
+    <div class="abs photo"><div class="bg" style="background-image:url(assets/p7.jpg);background-position:center 85%"></div></div>
+    <div class="abs c t1">Erzähl uns von Dir.</div>
+    <div class="abs c t2">Ein paar Zeilen oder ein kurzes Video –<br>gern mit Deinem Lebenslauf.</div>
+    <div class="abs c mail">bewerbung@tobis-food.de</div>
+    <svg class="swash" id="sw-e" style="left:160px;top:745px;width:760px" viewBox="0 0 600 40" preserveAspectRatio="none"><path d="M8 26 C 150 6, 300 34, 450 14 S 580 18, 592 12"/></svg>
+    <div class="abs c jobs2">Ausbildung · Vollzeit · Teilzeit · Minijob</div>
+    <div class="abs c t3">Wir freuen uns auf Dich!</div>
+    <div class="abs c t4">Deine Gastro-Familie</div>
+  </div>
+</div>
+
+<script>
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
+const prog=(t,a,b)=>clamp((t-a)/(b-a));
+const eo=x=>1-Math.pow(1-x,3);
+const eio=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;
+const lerp=(a,b,x)=>a+(b-a)*x;
+const XF=.6;   // ruhige Überblendung
+const SC=[['#p',0,5.0],['#b',5.0,10.2],['#c',10.2,18.2],['#e',18.2,24.5]];
+
+// Text wird ruhig von links nach rechts "geschrieben"
+function write(el,t,start,dur=1.0){
+  const p=eio(prog(t,start,start+dur));
+  el.style.opacity=p>0?1:0;
+  el.style.clipPath=`inset(-25% ${lerp(100,0,p)}% -25% -3%)`;
+}
+function fade(el,t,start,dur=.9,y=24){
+  const p=eo(prog(t,start,start+dur));
+  el.style.opacity=p; el.style.transform=`translateY(${lerp(y,0,p)}px)`;
+}
+function swash(svg,t,start,dur=.8){
+  const p=eio(prog(t,start,start+dur)), path=svg.querySelector('path');
+  path.style.strokeDasharray=700; path.style.strokeDashoffset=700*(1-p);
+  svg.style.opacity=p>0?1:0;
+}
+// Polaroid fällt sanft auf den Tisch
+function drop(el,t,start,rot,dur=1.0){
+  const p=eo(prog(t,start,start+dur));
+  el.style.opacity=clamp(prog(t,start,start+.35));
+  el.style.transform=`translateY(${lerp(-120,0,p)}px) rotate(${lerp(rot+9,rot,p)}deg) scale(${lerp(1.25,1,p)})`;
+}
+
+window.render=function(t){
+  SC.forEach(([id,a,b],k)=>{
+    const el=$(id), end=k<SC.length-1?b+XF:b;
+    el.style.opacity=(t>=a&&t<end)?(k===0?1:eio(prog(t,a,a+XF))):0;
+  });
+  const on=(a,b)=>t>=a&&t<b+XF;
+
+  // P · Intro
+  if(on(0,5.0)){
+    const y=$('#p .year'), zp=eo(prog(t,0,.5));
+    const up=eio(prog(t,1.45,1.85));
+    y.style.opacity=clamp(zp*1.6);
+    y.style.transform=`translateY(${lerp(0,-170,up)}px) scale(${lerp(3.5,1,zp)*lerp(1,.8,up)})`;
+    const fl=$('#p .flash'), n=3, a0=.45, seg=.32;
+    fl.style.opacity=t<a0?0:1-eio(prog(t,a0+n*seg,a0+n*seg+.3));
+    $$('#p .flash .ph').forEach((ph,k)=>{
+      const a=a0+k*seg; ph.style.opacity=t>=a?1:0;
+      ph.querySelector('.bg').style.transform=`scale(${lerp(1.25,1.06,eo(prog(t,a,a+seg+.1)))})`;
+    });
+    write($('#p .l1'),t,1.9,.6);
+    write($('#p .l2'),t,2.45,.75);
+    write($('#p .l3'),t,3.25,.6);
+    swash($('#sw-p'),t,3.8,.45);
+  }
+  // B · Du liebst …
+  if(on(5.0,10.2)){
+    const lt=t-5.0, st=[.3,1.1,1.9,2.7];
+    $$('#b .top .ph').forEach((ph,k)=>{
+      ph.style.opacity=k===0?1:(lt>=st[k]-.3?eio(prog(lt,st[k]-.3,st[k]+.4)):0);
+      ph.querySelector('.bg').style.transform=`scale(${lerp(1.1,1.02,eo(prog(lt,st[k]-.3,st[k]+2.4)))})`;
+    });
+    $$('#b .ln').forEach((el,k)=>write(el,lt,st[k],.75));
+    write($('#b .end'),lt,3.5,.8);
+    swash($('#sw-b'),lt,4.2,.55);
+  }
+  // C · Restaurants, je 1,9 s mit ruhigem Wechsel
+  if(on(10.2,18.2)){
+    const lt=t-10.2, n=4, seg=8.0/n;
+    $$('#c .ph').forEach((ph,k)=>{
+      const a=k*seg; ph.style.opacity=lt>=a?(k===0?1:eio(prog(lt,a,a+.5))):0;
+      const p=prog(lt,a,a+seg+.7), bg=ph.querySelector('.bg');
+      if(bg) bg.style.transform=`scale(${lerp(1.12,1.03,eo(p))})`;
+      else ph.querySelector('img').style.transform=`scale(${lerp(.94,1,eo(p))})`;
+    });
+    fade($('#c .head'),lt,.15,.6);
+    $$('#c .v').forEach((v,k)=>{
+      const a=k*seg, pin=eo(prog(lt,a+.25,a+.8)), pout=k<n-1?eio(prog(lt,a+seg-.3,a+seg+.1)):0;
+      v.style.opacity=pin*(1-pout); v.style.transform=`translateY(${lerp(30,0,pin)}px)`;
+    });
+    // Unterstrich wird pro Restaurant neu gezogen
+    const i=Math.min(n-1,Math.floor(lt/seg)), sp=eio(prog(lt,i*seg+.55,i*seg+1.0)), so=i<n-1?prog(lt,(i+1)*seg-.35,(i+1)*seg):0;
+    const sw=$('#sw-c'), path=sw.querySelector('path');
+    path.style.strokeDasharray=700; path.style.strokeDashoffset=700*(1-sp); sw.style.opacity=1-so;
+  }
+  // D · Dein Platz
+  // E · CTA
+  if(t>=18.2){
+    const lt=t-18.2;
+    $('#e .photo .bg').style.transform=`scale(${lerp(1.03,1.1,prog(lt,0,6.3))})`;
+    write($('#e .t1'),lt,.2,.8);
+    fade($('#e .t2'),lt,.9,.7);
+    fade($('#e .mail'),lt,1.8,.6);
+    swash($('#sw-e'),lt,2.3,.5);
+    fade($('#e .jobs2'),lt,2.7,.6);
+    write($('#e .t3'),lt,3.4,.8);
+    fade($('#e .t4'),lt,4.1,.6);
+  }
+};
+window.render(0);
+</script>
+</body>
+</html>
