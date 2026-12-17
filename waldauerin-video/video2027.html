@@ -4,99 +4,95 @@
 <meta charset="utf-8">
 <link href="https://fonts.googleapis.com/css2?family=Cagliostro&display=block" rel="stylesheet">
 <style>
-  :root{ --paper:#fbf8ef; --ink:#1f1f1c; --note:#d3e2bf; --green:#0b3a0d; --glow:#f6cf7a; --pink:#d3568a; }
+  :root{ --paper:#fbf7ec; --ink:#23231f; --green:#123f17; --green2:#0b2e0f; --cream:#f6efdc; --gold:#e9b85a; --pink:#e9a9c2; }
   *{box-sizing:border-box;margin:0;padding:0}
   html,body{width:1080px;height:1920px;overflow:hidden;background:#000}
   #stage{position:relative;width:1080px;height:1920px;overflow:hidden;font-family:'Cagliostro',sans-serif;color:var(--ink)}
   .scene{position:absolute;inset:0;opacity:0;overflow:hidden}
   .abs{position:absolute}
+  .c{left:0;right:0;text-align:center;white-space:nowrap}
   .bg{position:absolute;inset:-6%;background-size:cover;background-position:center}
   .paper{background:var(--paper)}
-  .glow{position:absolute;left:-10%;right:-10%;height:900px;background:radial-gradient(ellipse at center,rgba(246,207,122,.75) 0%,rgba(246,207,122,.25) 40%,rgba(246,207,122,0) 70%);filter:blur(10px)}
-  .note{white-space:nowrap;background:var(--note);box-shadow:8px 14px 28px rgba(60,70,40,.35);padding:26px 46px;text-align:center;color:var(--ink)}
-  .line{white-space:nowrap}
-  .fade-edge{-webkit-mask-image:linear-gradient(180deg,#000 78%,transparent 100%);mask-image:linear-gradient(180deg,#000 78%,transparent 100%)}
+  .greenbg{background:radial-gradient(ellipse at 50% 45%,#1d5a22 0%,var(--green) 45%,var(--green2) 100%);color:var(--cream)}
+  .glow{position:absolute;left:-10%;right:-10%;height:900px;background:radial-gradient(ellipse at center,rgba(246,207,122,.7) 0%,rgba(246,207,122,.22) 40%,rgba(246,207,122,0) 70%);filter:blur(10px)}
+  .swash{position:absolute;height:40px;overflow:visible}
+  .swash path{fill:none;stroke:var(--gold);stroke-width:9;stroke-linecap:round}
 
-  /* H · Bilderfolge */
-  #h .ph{position:absolute;inset:0;opacity:0}
-  #h .vig{position:absolute;inset:0;box-shadow:inset 0 0 220px rgba(0,0,0,.45)}
-
-  /* A · 2027 */
-  #a .glow{top:420px}
-  #a .year{left:0;right:0;top:330px;text-align:center;font-size:380px;line-height:1;color:var(--green)}
-  #a .l1{left:0;right:0;top:820px;text-align:center;font-size:82px}
-  #a .note{left:150px;right:150px;top:1040px;font-size:96px}
+  /* P · Polaroids */
+  .pol{position:absolute;width:600px;background:#fdfbf5;padding:26px 26px 0;box-shadow:0 22px 50px rgba(0,0,0,.45);opacity:0}
+  .pol .img{width:548px;height:548px;background-size:cover;background-position:center}
+  .pol .cap{height:110px;display:flex;align-items:center;justify-content:center;font-size:56px;color:#333}
+  .pol.sm{width:450px;padding:22px 22px 0}
+  .pol.sm .img{width:406px;height:406px}
+  .pol.sm .cap{height:96px;font-size:50px}
+  #p .year{top:1335px;font-size:210px;line-height:1;color:var(--gold)}
+  #p .l1{top:1550px;font-size:76px}
+  #p .l2{top:1650px;font-size:96px}
 
   /* B · Du liebst … */
-  #b .top{left:0;right:0;top:0;height:900px}
+  #b .top{left:0;right:0;top:0;height:880px;-webkit-mask-image:linear-gradient(180deg,#000 75%,transparent 100%);mask-image:linear-gradient(180deg,#000 75%,transparent 100%)}
   #b .top .ph{position:absolute;inset:0;opacity:0;overflow:hidden}
-  #b .glow{top:1100px}
-  #b .ln{left:90px;font-size:84px}
-  #b .ln.sm{font-size:56px;color:#5b5b52}
-  #b .note{left:110px;right:110px;top:1500px;font-size:78px}
+  #b .glow{top:1050px}
+  #b .ln{left:90px;font-size:84px;white-space:nowrap}
+  #b .ln.sm{font-size:58px;color:#5b5b52}
+  #b .end{top:1480px;font-size:96px;color:var(--green)}
 
-  /* C · Wo fühlst Du Dich wohl? */
+  /* C · Restaurants */
   #c .ph{position:absolute;inset:0;opacity:0}
-  #c .head{left:0;right:0;top:0;height:330px;background:var(--paper);display:flex;align-items:flex-end;justify-content:center;padding-bottom:50px;font-size:92px;box-shadow:0 10px 30px rgba(0,0,0,.25)}
-  #c .note{left:120px;right:120px;top:1230px;opacity:0}
-  #c .note .n{font-size:112px;line-height:1.05}
-  #c .note .t{font-size:52px;margin-top:6px;color:#3a3a33}
+  #c .shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,46,15,.85) 0%,rgba(11,46,15,0) 22%,rgba(11,46,15,0) 50%,rgba(11,46,15,.88) 82%)}
+  #c .head{top:150px;font-size:90px;color:var(--cream)}
+  #c .v{left:0;right:0;top:1180px;text-align:center;color:var(--cream);opacity:0}
+  #c .v .n{font-size:140px;line-height:1}
+  #c .v .t{font-size:58px;margin-top:40px}
   #c .niceph{background:#173c2a}
-  #c .niceph img{position:absolute;left:90px;top:560px;width:900px}
+  #c .niceph img{position:absolute;left:90px;top:470px;width:900px}
 
-  /* D · Dein Platz */
-  #d .glow{top:700px}
-  #d .photo{left:0;right:0;top:0;height:640px}
-  #d .t1{left:40px;right:40px;top:700px;text-align:center;font-size:84px;line-height:1.15;white-space:nowrap}
-  #d .notes{left:60px;right:60px;top:1000px;display:grid;grid-template-columns:1fr 1fr;gap:40px 40px}
-  #d .notes .note{font-size:72px;padding:22px 0;opacity:0}
+  /* D · Dein Platz (grün) */
+  #d .t1{top:560px;font-size:90px;line-height:1.2}
+  #d .jobs{top:900px;font-size:84px;color:var(--gold);line-height:1.5}
+  #d .pol{left:300px;top:1180px;width:480px;transform:rotate(-4deg)}
+  #d .pol .img{width:428px;height:340px}
+  #d .pol .cap{height:90px;font-size:46px}
 
   /* E · CTA */
-  #e .glow{top:500px}
-  #e .photo{left:0;right:0;bottom:0;height:560px;-webkit-mask-image:linear-gradient(0deg,#000 55%,transparent 100%);mask-image:linear-gradient(0deg,#000 55%,transparent 100%)}
-  #e .t1{left:0;right:0;top:260px;text-align:center;font-size:110px}
-  #e .t2{left:100px;right:100px;top:430px;text-align:center;font-size:58px;line-height:1.3;color:#3a3a33}
-  #e .note{left:80px;right:80px;top:640px;font-size:70px}
-  #e .t3{left:0;right:0;top:880px;text-align:center;font-size:90px;color:var(--green)}
-  #e .t4{left:0;right:0;top:1010px;text-align:center;font-size:58px}
+  #e .glow{top:420px}
+  #e .photo{left:0;right:0;bottom:0;height:620px;overflow:hidden;-webkit-mask-image:linear-gradient(0deg,#000 55%,transparent 100%);mask-image:linear-gradient(0deg,#000 55%,transparent 100%)}
+  #e .t1{top:250px;font-size:116px}
+  #e .t2{top:420px;font-size:58px;color:#4a4a42;line-height:1.35}
+  #e .mail{top:640px;font-size:76px;color:var(--green)}
+  #e .t3{top:880px;font-size:96px;color:var(--green)}
+  #e .t4{top:1010px;font-size:60px}
 </style>
 </head>
 <body>
 <div id="stage">
 
-  <!-- H · kurze Bilderfolge -->
-  <div class="scene" id="h">
-    <div class="ph"><div class="bg" style="background-image:url(assets/p7.jpg);background-position:center bottom"></div></div>
-    <div class="ph"><div class="bg" style="background-image:url(assets/p14.jpg)"></div></div>
-    <div class="ph"><div class="bg" style="background-image:url(assets/p8.jpg)"></div></div>
-    <div class="ph"><div class="bg" style="background-image:url(assets/p15.jpg);background-position:center 35%"></div></div>
-    <div class="ph"><div class="bg" style="background-image:url(assets/p6.jpg)"></div></div>
-    <div class="ph"><div class="bg" style="background-image:url(assets/p5.jpg);background-position:45% center"></div></div>
-    <div class="vig"></div>
-  </div>
-
-  <!-- A · 2027 -->
-  <div class="scene paper" id="a">
-    <div class="glow"></div>
-    <div class="abs year">2027</div>
-    <div class="abs l1 line">Neues Jahr. Neue Familie.</div>
-    <div class="abs note">Wir suchen Dich!</div>
+  <!-- P · Polaroids als Hook -->
+  <div class="scene greenbg" id="p">
+    <div class="pol sm" style="left:60px;top:150px"><div class="img" style="background-image:url(assets/p7.jpg);background-position:center 85%"></div><div class="cap">Biergarten</div></div>
+    <div class="pol sm" style="left:570px;top:200px"><div class="img" style="background-image:url(assets/p14.jpg);background-position:center 55%"></div><div class="cap">Waldauerle</div></div>
+    <div class="pol sm" style="left:80px;top:740px"><div class="img" style="background-image:url(assets/p6.jpg);background-position:center 45%"></div><div class="cap">Hüttenabend</div></div>
+    <div class="pol sm" style="left:560px;top:770px"><div class="img" style="background-image:url(assets/p15.jpg);background-position:center 30%"></div><div class="cap">am Fernsehturm</div></div>
+    <div class="abs c year">2027</div>
+    <div class="abs c l1">Neues Jahr. Neue Familie.</div>
+    <div class="abs c l2">Wir suchen Dich.</div>
   </div>
 
   <!-- B · Du liebst … -->
   <div class="scene paper" id="b">
     <div class="glow"></div>
-    <div class="abs top fade-edge">
+    <div class="abs top">
       <div class="ph"><div class="bg" style="background-image:url(assets/p4.jpg);background-position:30% center"></div></div>
       <div class="ph"><div class="bg" style="background-image:url(assets/p6.jpg)"></div></div>
       <div class="ph"><div class="bg" style="background-image:url(assets/p8.jpg)"></div></div>
       <div class="ph"><div class="bg" style="background-image:url(assets/p15.jpg);background-position:center 85%"></div></div>
     </div>
-    <div class="abs ln line" style="top:930px">Du liebst Menschen.</div>
-    <div class="abs ln line" style="top:1045px">Du liebst gutes Essen.</div>
-    <div class="abs ln line" style="top:1160px">Du liebst Wein.</div>
-    <div class="abs ln sm line" style="top:1285px">Oder eine verdammt gute Currywurst.</div>
-    <div class="abs note">Dann passt Du zu uns.</div>
+    <div class="abs ln" style="top:900px">Du liebst Menschen.</div>
+    <div class="abs ln" style="top:1015px">Du liebst gutes Essen.</div>
+    <div class="abs ln" style="top:1130px">Du liebst Wein.</div>
+    <div class="abs ln sm" style="top:1255px">Oder eine verdammt gute Currywurst.</div>
+    <div class="abs c end">Dann passt Du zu uns.</div>
+    <svg class="swash" id="sw-b" style="left:250px;top:1600px;width:580px" viewBox="0 0 600 40" preserveAspectRatio="none"><path d="M8 26 C 150 6, 300 34, 450 14 S 580 18, 592 12"/></svg>
   </div>
 
   <!-- C · Wo fühlst Du Dich wohl? -->
@@ -105,33 +101,33 @@
     <div class="ph"><div class="bg" style="background-image:url(assets/p6.jpg)"></div></div>
     <div class="ph"><div class="bg" style="background-image:url(assets/p15.jpg);background-position:center 40%"></div></div>
     <div class="ph niceph"><img src="assets/nice_logo.png" alt=""></div>
-    <div class="abs head">Wo fühlst Du Dich wohl?</div>
-    <div class="abs note"><div class="n">Waldauerle</div><div class="t">draußen im Grünen</div></div>
-    <div class="abs note"><div class="n">Waldauerin</div><div class="t">wo es sich nach Urlaub anfühlt</div></div>
-    <div class="abs note"><div class="n">tobi's</div><div class="t">bei eben dieser Currywurst</div></div>
-    <div class="abs note" style="background:#f3d3e0"><div class="n">NICE</div><div class="t">ab März – von Anfang an dabei</div></div>
+    <div class="shade"></div>
+    <div class="abs c head">Wo fühlst Du Dich wohl?</div>
+    <div class="abs v"><div class="n">Waldauerle</div><div class="t">draußen im Grünen</div></div>
+    <div class="abs v"><div class="n">Waldauerin</div><div class="t">wo es sich nach Urlaub anfühlt</div></div>
+    <div class="abs v"><div class="n">tobi's</div><div class="t">bei eben dieser Currywurst</div></div>
+    <div class="abs v"><div class="n">NICE</div><div class="t">ab März – von Anfang an dabei</div></div>
+    <svg class="swash" id="sw-c" style="left:290px;top:1310px;width:500px" viewBox="0 0 600 40" preserveAspectRatio="none"><path d="M8 26 C 150 6, 300 34, 450 14 S 580 18, 592 12"/></svg>
   </div>
 
   <!-- D · Dein Platz -->
-  <div class="scene paper" id="d">
-    <div class="glow"></div>
-    <div class="abs photo fade-edge" style="overflow:hidden"><div class="bg" style="background-image:url(assets/p9.jpg)"></div></div>
-    <div class="abs t1">Gemeinsam finden wir<br>Deinen perfekten Platz.</div>
-    <div class="abs notes">
-      <div class="note">Ausbildung</div><div class="note">Vollzeit</div>
-      <div class="note">Teilzeit</div><div class="note">Minijob</div>
-    </div>
+  <div class="scene greenbg" id="d">
+    <div class="abs c t1">Gemeinsam finden wir<br>Deinen perfekten Platz.</div>
+    <svg class="swash" id="sw-d" style="left:290px;top:820px;width:500px" viewBox="0 0 600 40" preserveAspectRatio="none"><path d="M8 26 C 150 6, 300 34, 450 14 S 580 18, 592 12"/></svg>
+    <div class="abs c jobs">Ausbildung · Vollzeit<br>Teilzeit · Minijob</div>
+    <div class="pol"><div class="img" style="background-image:url(assets/p4.jpg);background-position:30% 70%"></div><div class="cap">Deine Gastro-Familie</div></div>
   </div>
 
   <!-- E · CTA -->
   <div class="scene paper" id="e">
     <div class="glow"></div>
-    <div class="abs photo" style="overflow:hidden"><div class="bg" style="background-image:url(assets/p7.jpg);background-position:center 85%"></div></div>
-    <div class="abs t1 line">Erzähl uns von Dir.</div>
-    <div class="abs t2">Ein paar Zeilen oder ein kurzes Video reichen.</div>
-    <div class="abs note">bewerbung@tobis-food.de</div>
-    <div class="abs t3 line">Wir freuen uns auf Dich!</div>
-    <div class="abs t4 line">Deine Gastro-Familie</div>
+    <div class="abs photo"><div class="bg" style="background-image:url(assets/p7.jpg);background-position:center 85%"></div></div>
+    <div class="abs c t1">Erzähl uns von Dir.</div>
+    <div class="abs c t2">Ein paar Zeilen oder<br>ein kurzes Video reichen.</div>
+    <div class="abs c mail">bewerbung@tobis-food.de</div>
+    <svg class="swash" id="sw-e" style="left:160px;top:745px;width:760px" viewBox="0 0 600 40" preserveAspectRatio="none"><path d="M8 26 C 150 6, 300 34, 450 14 S 580 18, 592 12"/></svg>
+    <div class="abs c t3">Wir freuen uns auf Dich!</div>
+    <div class="abs c t4">Deine Gastro-Familie</div>
   </div>
 </div>
 
@@ -141,26 +137,30 @@ const clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
 const prog=(t,a,b)=>clamp((t-a)/(b-a));
 const eo=x=>1-Math.pow(1-x,3);
 const eio=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;
-const back=x=>{const c=1.4,c3=c+1;return 1+c3*Math.pow(x-1,3)+c*Math.pow(x-1,2)};
 const lerp=(a,b,x)=>a+(b-a)*x;
-const XF=.45;
-const SC=[['#h',0,2.2],['#a',2.2,5.0],['#b',5.0,8.6],['#c',8.6,13.4],['#d',13.4,15.4],['#e',15.4,18.0]];
+const XF=.9;   // ruhige Überblendung
+const SC=[['#p',0,6.8],['#b',6.8,12.4],['#c',12.4,20.0],['#d',20.0,23.4],['#e',23.4,27.5]];
 
-// Handschrift-Effekt: Text wird von links nach rechts "geschrieben"
-function write(el,t,start,dur=.7){
+// Text wird ruhig von links nach rechts "geschrieben"
+function write(el,t,start,dur=1.0){
   const p=eio(prog(t,start,start+dur));
   el.style.opacity=p>0?1:0;
-  el.style.clipPath=`inset(-20% ${lerp(100,0,p)}% -20% -2%)`;
+  el.style.clipPath=`inset(-25% ${lerp(100,0,p)}% -25% -3%)`;
 }
-// grüner Zettel wird schräg "aufgeklebt"
-function stick(el,t,start,rot=-3,dur=.45){
-  const p=prog(t,start,start+dur);
-  el.style.opacity=clamp(p*3);
-  el.style.transform=`rotate(${lerp(rot-6,rot,eo(p))}deg) scale(${lerp(1.35,1,back(p))})`;
-}
-function fade(el,t,start,dur=.5,y=20){
+function fade(el,t,start,dur=.9,y=24){
   const p=eo(prog(t,start,start+dur));
   el.style.opacity=p; el.style.transform=`translateY(${lerp(y,0,p)}px)`;
+}
+function swash(svg,t,start,dur=.8){
+  const p=eio(prog(t,start,start+dur)), path=svg.querySelector('path');
+  path.style.strokeDasharray=700; path.style.strokeDashoffset=700*(1-p);
+  svg.style.opacity=p>0?1:0;
+}
+// Polaroid fällt sanft auf den Tisch
+function drop(el,t,start,rot,dur=1.0){
+  const p=eo(prog(t,start,start+dur));
+  el.style.opacity=clamp(prog(t,start,start+.35));
+  el.style.transform=`translateY(${lerp(-120,0,p)}px) rotate(${lerp(rot+9,rot,p)}deg) scale(${lerp(1.25,1,p)})`;
 }
 
 window.render=function(t){
@@ -170,66 +170,66 @@ window.render=function(t){
   });
   const on=(a,b)=>t>=a&&t<b+XF;
 
-  // H · schnelle Bilderfolge mit Zoom-Punch
-  if(on(0,2.2)){
-    const n=6, seg=2.2/n;
-    $$('#h .ph').forEach((ph,k)=>{
-      const a=k*seg; ph.style.opacity=t>=a?1:0;
-      const p=prog(t,a,a+seg+.2);
-      ph.querySelector('.bg').style.transform=`scale(${lerp(1.3,1.06,eo(p))})`;
-    });
+  // P · Polaroids
+  if(on(0,6.8)){
+    const rots=[-6,5,4,-5];
+    $$('#p .pol').forEach((el,k)=>drop(el,t,.1+k*.75,rots[k]));
+    // ganz leichtes Reinzoomen der ganzen Szene
+    const z=lerp(1.0,1.05,eio(prog(t,0,7.5)));
+    $$('#p .pol').forEach(el=>el.style.transform+=` scale(${z})`);
+    const y=$('#p .year'), yp=eo(prog(t,3.2,4.1));
+    y.style.opacity=yp; y.style.transform=`scale(${lerp(1.6,1,yp)})`;
+    write($('#p .l1'),t,4.2,1.0);
+    write($('#p .l2'),t,5.0,1.0);
   }
-  // A · 2027 zoomt rein
-  if(on(2.2,5.0)){
-    const lt=t-2.2, y=$('#a .year'), p=eo(prog(lt,0,.7));
-    y.style.opacity=clamp(p*2);
-    y.style.transform=`scale(${lerp(3.2,1,p)*(1+.04*prog(lt,.7,2.8))})`;
-    write($('#a .l1'),lt,.75,.8);
-    stick($('#a .note'),lt,1.6,-3);
-  }
-  // B · Du liebst … (Bild oben wechselt passend zur Zeile)
-  if(on(5.0,8.6)){
-    const lt=t-5.0, starts=[.15,.75,1.35,1.95];
+  // B · Du liebst …
+  if(on(6.8,12.4)){
+    const lt=t-6.8, st=[.4,1.3,2.2,3.1];
     $$('#b .top .ph').forEach((ph,k)=>{
-      ph.style.opacity=lt>=starts[k]-.15?eio(prog(lt,starts[k]-.15,starts[k]+.2)):0;
-      if(k===0) ph.style.opacity=1;
-      ph.querySelector('.bg').style.transform=`scale(${lerp(1.12,1.03,eo(prog(lt,starts[k]-.15,starts[k]+1.6)))})`;
+      ph.style.opacity=k===0?1:(lt>=st[k]-.3?eio(prog(lt,st[k]-.3,st[k]+.4)):0);
+      ph.querySelector('.bg').style.transform=`scale(${lerp(1.1,1.02,eo(prog(lt,st[k]-.3,st[k]+2.4)))})`;
     });
-    $$('#b .ln').forEach((el,k)=>write(el,lt,starts[k],.6));
-    stick($('#b .note'),lt,2.75,2);
+    $$('#b .ln').forEach((el,k)=>write(el,lt,st[k],.9));
+    write($('#b .end'),lt,4.1,1.0);
+    swash($('#sw-b'),lt,4.8,.7);
   }
-  // C · Restaurants
-  if(on(8.6,13.4)){
-    const lt=t-8.6, n=4, seg=4.8/n;
+  // C · Restaurants, je 1,9 s mit ruhigem Wechsel
+  if(on(12.4,20.0)){
+    const lt=t-12.4, n=4, seg=7.6/n;
     $$('#c .ph').forEach((ph,k)=>{
-      const a=k*seg; ph.style.opacity=lt>=a?(k===0?1:eio(prog(lt,a,a+.35))):0;
-      const p=prog(lt,a,a+seg+.35), bg=ph.querySelector('.bg');
-      if(bg) bg.style.transform=`scale(${lerp(1.15,1.03,eo(p))})`;
-      else ph.querySelector('img').style.transform=`scale(${lerp(.9,1,eo(p))})`;
+      const a=k*seg; ph.style.opacity=lt>=a?(k===0?1:eio(prog(lt,a,a+.7))):0;
+      const p=prog(lt,a,a+seg+.7), bg=ph.querySelector('.bg');
+      if(bg) bg.style.transform=`scale(${lerp(1.12,1.03,eo(p))})`;
+      else ph.querySelector('img').style.transform=`scale(${lerp(.94,1,eo(p))})`;
     });
-    const head=$('#c .head'), hp=eo(prog(lt,0,.4));
-    head.style.transform=`translateY(${lerp(-330,0,hp)}px)`;
-    $$('#c .note').forEach((v,k)=>{
-      const a=k*seg; stick(v,lt,a+.15,[-3,2.5,-2,3][k]);
-      if(k<n-1) v.style.opacity=parseFloat(v.style.opacity)*(1-prog(lt,a+seg-.2,a+seg+.05));
+    fade($('#c .head'),lt,.2,.9);
+    $$('#c .v').forEach((v,k)=>{
+      const a=k*seg, pin=eo(prog(lt,a+.35,a+1.05)), pout=k<n-1?eio(prog(lt,a+seg-.35,a+seg+.15)):0;
+      v.style.opacity=pin*(1-pout); v.style.transform=`translateY(${lerp(30,0,pin)}px)`;
     });
+    // Unterstrich wird pro Restaurant neu gezogen
+    const i=Math.min(n-1,Math.floor(lt/seg)), sp=eio(prog(lt,i*seg+.7,i*seg+1.3)), so=i<n-1?prog(lt,(i+1)*seg-.35,(i+1)*seg):0;
+    const sw=$('#sw-c'), path=sw.querySelector('path');
+    path.style.strokeDasharray=700; path.style.strokeDashoffset=700*(1-sp); sw.style.opacity=1-so;
   }
   // D · Dein Platz
-  if(on(13.4,15.4)){
-    const lt=t-13.4;
-    $('#d .photo .bg').style.transform=`scale(${lerp(1.12,1.03,eo(prog(lt,0,2.4)))})`;
-    write($('#d .t1'),lt,.1,.8);
-    $$('#d .notes .note').forEach((el,k)=>stick(el,lt,.8+k*.18,[-3,2,2.5,-2][k],.4));
+  if(on(20.0,23.4)){
+    const lt=t-20.0;
+    write($('#d .t1'),lt,.3,1.1);
+    swash($('#sw-d'),lt,1.3,.7);
+    fade($('#d .jobs'),lt,1.6,.9);
+    drop($('#d .pol'),lt,2.0,-4,.9);
   }
   // E · CTA
-  if(t>=15.4){
-    const lt=t-15.4;
-    $('#e .photo .bg').style.transform=`scale(${lerp(1.03,1.1,prog(lt,0,2.6))})`;
-    write($('#e .t1'),lt,.1,.7);
-    fade($('#e .t2'),lt,.6,.5);
-    stick($('#e .note'),lt,.9,-2);
-    write($('#e .t3'),lt,1.4,.7);
-    fade($('#e .t4'),lt,1.9,.5);
+  if(t>=23.4){
+    const lt=t-23.4;
+    $('#e .photo .bg').style.transform=`scale(${lerp(1.03,1.1,prog(lt,0,4.1))})`;
+    write($('#e .t1'),lt,.3,1.0);
+    fade($('#e .t2'),lt,1.0,.9);
+    fade($('#e .mail'),lt,1.6,.8);
+    swash($('#sw-e'),lt,2.1,.7);
+    write($('#e .t3'),lt,2.5,.9);
+    fade($('#e .t4'),lt,3.2,.7);
   }
 };
 window.render(0);
